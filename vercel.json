@@ -10,7 +10,8 @@
     { "source": "/bluejhasha", "destination": "/p/bluejhasha-r8t3/", "permanent": false },
     { "source": "/lightwake", "destination": "/games/lightwake-y6r6/", "permanent": false },
     { "source": "/world", "destination": "/world-j4s7/", "permanent": false },
-    { "source": "/bluejhasha-site", "destination": "/bluejhasha-site-q5n8/", "permanent": false }
+    { "source": "/bluejhasha-site", "destination": "/bluejhasha-site-q5n8/", "permanent": false },
+    { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-minimal-w3k9/", "permanent": false }
   ],
   "headers": [
     {
@@ -18,7 +19,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/bluejhasha-site-q5n8/(.*)",
+      "source": "/(bluejhasha-site-q5n8|bluejhasha-minimal-w3k9|bluejhasha-pro-h6t2|bluejhasha-bold-p8x4|bluejhasha-designs-c2m7)/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
