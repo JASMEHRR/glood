@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three designs for the new Blue Jhasha website</title>
+<style>
+	:root {
+		--ink: #15191d;
+		--muted: #5a636b;
+		--paper: #f4f5f3;
+		--line: #d9ddda;
+		--card: #ffffff;
+		--sun: #f2b705;
+	}
+	* { box-sizing: border-box; }
+	html { -webkit-text-size-adjust: 100%; }
+	body {
+		margin: 0;
+		background: var(--paper);
+		color: var(--ink);
+		font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection { background: var(--sun); color: var(--ink); }
+	a { color: inherit; }
+	a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+	.wrap { max-width: 1160px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem); }
+	header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+	header img { width: 40px; height: auto; display: block; }
+	header p { margin: 0; font-weight: 600; }
+	h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; max-width: 18ch; text-wrap: balance; }
+	.intro { color: var(--muted); max-width: 62ch; margin: 0 0 clamp(2.5rem, 6vw, 4rem); }
+	.designs { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
+	.design {
+		display: grid;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		gap: clamp(1.25rem, 3vw, 2.5rem);
+		align-items: center;
+		padding: clamp(1rem, 2.5vw, 1.5rem);
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		text-decoration: none;
+		transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.design:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(21, 25, 29, 0.06), 0 18px 36px -18px rgba(21, 25, 29, 0.35); }
+	.shots { position: relative; }
+	.shots .desk { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+	.shots .phone {
+		position: absolute; right: 4%; bottom: -6%; width: 22%; height: auto;
+		border-radius: 12px; border: 4px solid var(--ink); background: var(--ink);
+		box-shadow: 0 12px 24px -12px rgba(21, 25, 29, 0.5);
+	}
+	.body h2 { font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
+	.body .kind { margin: 0 0 0.9rem; font-weight: 600; color: var(--muted); }
+	.body p { margin: 0 0 1rem; color: var(--muted); max-width: 40ch; }
+	.open {
+		display: inline-flex; align-items: center; gap: 0.5rem;
+		padding: 0.75rem 1.1rem; border-radius: 8px;
+		background: var(--ink); color: #fff; font-weight: 600;
+	}
+	.open svg { width: 1.1em; height: 1.1em; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+	.design:hover .open svg { transform: translateX(4px); }
+	.link { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+	footer { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+	footer p { margin: 0 0 0.4rem; max-width: 70ch; }
+	@media (max-width: 760px) {
+		.design { grid-template-columns: 1fr; }
+		.shots { margin-bottom: 1.25rem; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.design, .open svg { transition: none; }
+	}
+</style>
+</head>
+<body>
+<div class="wrap">
+	<header>
+		<img src="/bluejhasha-minimal-w3k9/content/themes/bluejhasha/assets/images/logo.webp" alt="Blue Jhasha Group logo">
+		<p>Blue Jhasha Group</p>
+	</header>
+
+	<h1>Three designs for the new Blue Jhasha website</h1>
+	<p class="intro">Each design is a complete WordPress theme with the same pages, news and content as bluejhasha.com today. Open each one on a phone and on a laptop, then choose the direction to take forward. Forms are switched off in these previews, and anything marked Sample is a placeholder until real figures and quotes arrive.</p>
+
+	<div class="designs">
+		<a class="design" href="/bluejhasha-minimal-w3k9/">
+			<div class="shots">
+				<img class="desk" src="minimal.webp" width="960" height="600" alt="Minimal design: the headline Solar made simple above a sun path showing today's sunrise and sunset in Chandigarh">
+				<img class="phone" src="minimal-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2>Minimal</h2>
+				<p class="kind">The sun almanac</p>
+				<p>Quiet and refined. A thin line traces today's real sun over Chandigarh, and the three offers are ruled like almanac entries in one typeface.</p>
+				<span class="open">Open the Minimal design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-minimal</span>
+			</div>
+		</a>
+
+		<a class="design" href="/bluejhasha-pro-h6t2/">
+			<div class="shots">
+				<img class="desk" src="pro.webp" width="960" height="600" alt="Professional design: the headline Find your way to rooftop solar beside three blue enamel signs for homeowners, building owners and schools">
+				<img class="phone" src="pro-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2>Professional</h2>
+				<p class="kind">The sign board</p>
+				<p>Clear and corporate. Blue enamel road signs point homeowners, building owners and schools to their own offer, and the credit steps run as a route.</p>
+				<span class="open">Open the Professional design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-pro</span>
+			</div>
+		</a>
+
+		<a class="design" href="/bluejhasha-bold-p8x4/">
+			<div class="shots">
+				<img class="desk" src="bold.webp" width="960" height="600" alt="Glood-style design: the headline Put the sun to work on your roof beside three colourful offer stickers on a phulkari cloth">
+				<img class="phone" src="bold-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2>Glood-style</h2>
+				<p class="kind">The sticker sheet</p>
+				<p>Loud and playful. Bold die-cut stickers with black outlines sit on Punjabi phulkari embroidery, and every offer peels off the sheet.</p>
+				<span class="open">Open the Glood-style design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-bold</span>
+			</div>
+		</a>
+	</div>
+
+	<footer>
+		<p>Design previews only. These are not the live bluejhasha.com site, and they are hidden from search engines.</p>
+		<p>The chosen design is installed on WordPress.com through a private staging copy first, so the live site only changes after approval.</p>
+	</footer>
+</div>
+</body>
+</html>

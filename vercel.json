@@ -13,7 +13,8 @@
     { "source": "/bluejhasha-site", "destination": "/bluejhasha-site-q5n8/", "permanent": false },
     { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-minimal-w3k9/", "permanent": false },
     { "source": "/bluejhasha-pro", "destination": "/bluejhasha-pro-h6t2/", "permanent": false },
-    { "source": "/bluejhasha-bold", "destination": "/bluejhasha-bold-p8x4/", "permanent": false }
+    { "source": "/bluejhasha-bold", "destination": "/bluejhasha-bold-p8x4/", "permanent": false },
+    { "source": "/bluejhasha-designs", "destination": "/bluejhasha-designs-c2m7/", "permanent": false }
   ],
   "headers": [
     {
