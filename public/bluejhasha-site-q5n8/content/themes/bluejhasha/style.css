@@ -973,7 +973,10 @@ img {
 	color: var(--bj-paper);
 }
 
-.bj-main :where(.has-foreground-background-color, .has-primary-background-color, .has-secondary-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color):not(.has-text-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+/* Headings in dark boxes follow the box's text colour, as they did in the old theme.
+   Without this the theme's ink heading colour wins and headings vanish on navy, even
+   when the box itself has light text set (has-text-color). */
+.bj-main :is(.has-foreground-background-color, .has-primary-background-color, .has-secondary-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
 	color: inherit;
 }
 
