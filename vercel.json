@@ -11,7 +11,8 @@
     { "source": "/lightwake", "destination": "/games/lightwake-y6r6/", "permanent": false },
     { "source": "/world", "destination": "/world-j4s7/", "permanent": false },
     { "source": "/bluejhasha-site", "destination": "/bluejhasha-site-q5n8/", "permanent": false },
-    { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-minimal-w3k9/", "permanent": false }
+    { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-minimal-w3k9/", "permanent": false },
+    { "source": "/bluejhasha-pro", "destination": "/bluejhasha-pro-h6t2/", "permanent": false }
   ],
   "headers": [
     {
