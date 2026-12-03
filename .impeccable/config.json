@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-03T08:02:20.181Z",
         "reason": "Claude: only match is #0f2233, a navy-tinted drop shadow (0 12px 32px -12px) on a light page; real glows removed from the theme source, which scans clean"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-minimal-w3k9/**"
+        ],
+        "createdAt": "2026-12-03T10:58:42.707Z",
+        "reason": "Claude: flagged rows and lists carry 1-1.25rem padding (al-model li, al-news__row) and the sample quote's border is reset to 0 in style.css; the checker does not resolve WordPress spacing variables or later overrides"
       }
     ]
   }
