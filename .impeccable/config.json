@@ -29,6 +29,24 @@
         ],
         "createdAt": "2026-12-03T10:58:42.707Z",
         "reason": "Claude: flagged rows and lists carry 1-1.25rem padding (al-model li, al-news__row) and the sample quote's border is reset to 0 in style.css; the checker does not resolve WordPress spacing variables or later overrides"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-bold-p8x4/**"
+        ],
+        "createdAt": "2026-12-03T11:10:58.899Z",
+        "reason": "Claude: flagged nesting is stickers laid on the phulkari cloth swatch and die-cut photo frames inside sticker panels, the user-pinned Glood sticker grammar, not card-in-card layout"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-bold-p8x4/**"
+        ],
+        "createdAt": "2026-12-03T11:10:59.026Z",
+        "reason": "Claude: flagged article nav has 2rem top padding under its dashed rule; the checker does not resolve WordPress spacing variables"
       }
     ]
   }
