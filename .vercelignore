@@ -5,3 +5,6 @@ screenshots/
 .logo-work/
 dist/
 node_modules/
+
+# The Blue Jhasha website demo includes WordPress core files that sit in folders named dist.
+!public/bluejhasha-site-q5n8/**/dist/
