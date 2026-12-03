@@ -55,6 +55,11 @@ a {
 	transition: color 0.2s var(--al-ease), text-decoration-color 0.2s var(--al-ease);
 }
 
+a:hover {
+	text-decoration-color: var(--al-sun);
+	text-decoration-thickness: 2px;
+}
+
 h1, h2, h3, h4 {
 	text-wrap: balance;
 }
@@ -317,7 +322,15 @@ img {
 /* ---------- Opening: headline and the sun ---------- */
 .bj-home > .al-open {
 	padding-top: var(--wp--preset--spacing--60);
-	padding-bottom: var(--wp--preset--spacing--50);
+	padding-bottom: var(--wp--preset--spacing--40);
+}
+
+.bj-home > .al-index {
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+.bj-home > .al-index .al-section-head {
+	margin-bottom: var(--wp--preset--spacing--40);
 }
 
 .al-open__head > * {
@@ -325,7 +338,7 @@ img {
 }
 
 .al-open__title {
-	font-size: clamp(2.75rem, 1.35rem + 4.6vw, 5.75rem);
+	font-size: clamp(2.75rem, 1.35rem + 3.6vw, 4.5rem);
 	font-weight: 500;
 	line-height: 0.98;
 	letter-spacing: -0.04em;
@@ -333,33 +346,70 @@ img {
 }
 
 .al-open__lead {
-	margin-top: 1.5rem !important;
+	margin-top: 1.25rem !important;
 	font-size: var(--wp--preset--font-size--medium);
 	line-height: 1.5;
 	color: var(--al-muted);
-	max-width: 46ch;
+	max-width: 60ch;
 }
 
-.al-open__actions {
+.al-open__actions,
+.al-close__actions {
 	margin-top: 2rem !important;
 	gap: 0.75rem 1.25rem;
 }
 
-.al-open__actions > * {
+.al-open__actions > *,
+.al-close__actions > * {
 	margin: 0;
 }
 
-.al-open__alt {
+.al-open__alt,
+.al-close__alt {
 	font-size: var(--wp--preset--font-size--small);
 	color: var(--al-muted);
 }
 
-.al-open__alt a {
+.al-open__alt a,
+.al-close__alt a {
 	color: var(--al-ink);
 }
 
 .al-sun {
-	margin: var(--wp--preset--spacing--60) auto 0;
+	margin: var(--wp--preset--spacing--50) auto 0;
+}
+
+.al-sun__dateline {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1.5rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: 0.5rem;
+	border-bottom: var(--al-rule);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--al-muted);
+}
+
+.al-sun__dateline > :first-child {
+	color: var(--al-ink);
+	font-weight: 500;
+}
+
+.al-sun__tick {
+	stroke: var(--al-muted);
+	stroke-width: 1;
+}
+
+.al-sun__noon {
+	stroke: var(--al-ink);
+	stroke-width: 1.5;
+}
+
+.al-sun__noon-label {
+	font-family: inherit;
+	font-size: 13px;
+	fill: var(--al-muted);
 }
 
 .al-sun__chart {
@@ -376,21 +426,16 @@ img {
 
 .al-sun__path {
 	fill: none;
-	stroke: var(--al-line);
+	stroke: var(--al-muted);
 	stroke-width: 1;
-	stroke-dasharray: 0.004 0.006;
+	stroke-dasharray: 2 5;
 }
 
 .al-sun__done {
 	fill: none;
 	stroke: var(--al-ink);
 	stroke-width: 1.5;
-	stroke-dasharray: 0.5 1;
 	stroke-linecap: round;
-}
-
-.al-sun.is-live .al-sun__done {
-	transition: stroke-dasharray 1.4s var(--al-ease);
 }
 
 .al-sun__sun {
@@ -525,14 +570,22 @@ img {
 }
 
 @media (max-width: 781px) {
+	/* On phones the audience moves below the text, into one meta line with the terms,
+	   so it never sits above the heading as a small label. */
 	.al-row {
-		grid-template-columns: minmax(0, 1fr) 1.5rem;
-		grid-template-areas: "who go" "title go" "text text" "terms terms";
-		gap: 0.4rem 1rem;
+		grid-template-columns: auto minmax(0, 1fr) 1.5rem;
+		grid-template-areas: "title title go" "text text text" "who terms terms";
+		gap: 0.4rem 0.4rem;
 	}
 	.al-row__who,
 	.al-row__terms {
-		padding-top: 0;
+		padding-top: 0.2rem;
+	}
+	.al-row__who::after {
+		content: " \00B7";
+	}
+	.al-row__text {
+		margin-bottom: 0.2rem !important;
 	}
 	.al-row::after {
 		align-self: start;
@@ -564,8 +617,8 @@ img {
 .al-steps__list > li::before {
 	content: counter(al-step);
 	display: block;
-	font-size: clamp(2.75rem, 5vw, 4rem);
-	font-weight: 300;
+	font-size: clamp(3.25rem, 1.8rem + 3.4vw, 5.5rem);
+	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.04em;
 	color: var(--al-ink);
@@ -629,14 +682,23 @@ img {
 	font-weight: 500;
 }
 
+/* The image sits as a captioned plate in the right-hand columns of the leaf,
+   ruled above its caption, rather than as a full-width banner. */
 .al-plate {
 	margin-top: var(--wp--preset--spacing--60) !important;
+	margin-left: auto !important;
+	max-width: min(100%, 50rem) !important;
+}
+
+.al-plate figcaption {
+	padding-top: 0.6rem;
+	border-top: var(--al-rule);
 }
 
 .al-plate img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 21 / 9;
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	object-position: 55% 60%;
 }
@@ -714,12 +776,17 @@ img {
 	display: grid;
 	grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 3.4fr);
 	gap: 0.25rem 2rem;
-	align-items: baseline;
+	align-items: start;
 	padding-block: 1.25rem;
 }
 
 .al-news__row > * {
 	margin: 0 !important;
+}
+
+/* Sits the date on the first line of a title that wraps to two. */
+.al-news__date {
+	padding-top: 0.3rem;
 }
 
 .al-news__title {

@@ -1,8 +1,9 @@
 /*
  * Today's sun over Chandigarh, for the almanac arc on the home page.
  * Sunrise and sunset come from the standard solar position equations (the same ones
- * NOAA publishes), so nothing is fetched. The server already printed today's times;
- * this script moves the sun to the current minute and keeps it there.
+ * NOAA publishes), so nothing is fetched. The server already printed today's figure;
+ * this script moves the sun to the current minute, redraws the hour ticks and the
+ * dateline for the visitor's day, and keeps them current.
  */
 ( function () {
 	'use strict';
@@ -13,6 +14,12 @@
 	var J2000 = 2451545;
 	var OBLIQUITY = RAD * 23.4397;
 	var J0 = 0.0009;
+	var SVG_NS = 'http://www.w3.org/2000/svg';
+
+	// The arc: quadratic curve from (40,170) through control (600,-90) to (1160,170).
+	var P0 = { x: 40, y: 170 };
+	var P1 = { x: 600, y: -90 };
+	var P2 = { x: 1160, y: 170 };
 
 	function toDays( date ) {
 		return date.valueOf() / DAY_MS - 0.5 + J1970 - J2000;
@@ -43,12 +50,10 @@
 		return { rise: fromJulian( rise ), set: fromJulian( set ) };
 	}
 
-	var clock = new Intl.DateTimeFormat( 'en-IN', {
-		hour: 'numeric',
-		minute: '2-digit',
-		hour12: true,
-		timeZone: 'Asia/Kolkata',
-	} );
+	var clock = new Intl.DateTimeFormat( 'en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' } );
+	var dateEn = new Intl.DateTimeFormat( 'en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' } );
+	var dateHi = new Intl.DateTimeFormat( 'hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' } );
+	var hourOnly = new Intl.DateTimeFormat( 'en-GB', { hour: 'numeric', minute: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' } );
 
 	function time( date ) {
 		return clock.format( date ).replace( /\s?(am|pm)$/i, function ( m ) {
@@ -67,6 +72,42 @@
 		var el = root.querySelector( selector );
 		if ( el ) {
 			el.textContent = text;
+		}
+	}
+
+	function lerp( a, b, t ) {
+		return { x: a.x + ( b.x - a.x ) * t, y: a.y + ( b.y - a.y ) * t };
+	}
+
+	function pointAt( t ) {
+		return lerp( lerp( P0, P1, t ), lerp( P1, P2, t ), t );
+	}
+
+	// First whole hour (India time) after the given moment.
+	function nextWholeHour( date ) {
+		var parts = hourOnly.format( date ).split( ':' );
+		var minutes = parseInt( parts[ 1 ], 10 );
+		return new Date( date.valueOf() + ( 60 - minutes ) * 60000 - date.getSeconds() * 1000 - date.getMilliseconds() );
+	}
+
+	function drawTicks( figure, rise, set ) {
+		var group = figure.querySelector( '[data-sun-ticks]' );
+		if ( ! group ) {
+			return;
+		}
+		while ( group.firstChild ) {
+			group.removeChild( group.firstChild );
+		}
+		for ( var h = nextWholeHour( rise ); h < set; h = new Date( h.valueOf() + 3600000 ) ) {
+			var x = ( 40 + 1120 * ( h - rise ) / ( set - rise ) ).toFixed( 1 );
+			var tick = document.createElementNS( SVG_NS, 'line' );
+			tick.setAttribute( 'class', 'al-sun__tick' );
+			tick.setAttribute( 'x1', x );
+			tick.setAttribute( 'x2', x );
+			tick.setAttribute( 'y1', '170' );
+			tick.setAttribute( 'y2', '178' );
+			tick.setAttribute( 'vector-effect', 'non-scaling-stroke' );
+			group.appendChild( tick );
 		}
 	}
 
@@ -98,21 +139,25 @@
 			status = span( today.set - now ) + ' of daylight left over ' + city + ' today.';
 		}
 
+		setText( figure, '[data-sun-date]', dateEn.format( now ) );
+		setText( figure, '[data-sun-date-hi]', dateHi.format( now ) );
 		setText( figure, '[data-sun-rise]', time( today.rise ) );
 		setText( figure, '[data-sun-set]', time( today.set ) );
-		setText( figure, '[data-sun-length]', span( today.set - today.rise ) );
 		setText( figure, '[data-sun-status]', status );
+		drawTicks( figure, today.rise, today.set );
 
-		var path = figure.querySelector( '.al-sun__path' );
+		var sunPoint = pointAt( t );
 		var sun = figure.querySelector( '.al-sun__sun' );
-		var done = figure.querySelector( '.al-sun__done' );
-		if ( path && sun && typeof path.getTotalLength === 'function' ) {
-			var point = path.getPointAtLength( path.getTotalLength() * t );
-			sun.setAttribute( 'cx', point.x.toFixed( 1 ) );
-			sun.setAttribute( 'cy', point.y.toFixed( 1 ) );
+		if ( sun ) {
+			sun.setAttribute( 'cx', sunPoint.x.toFixed( 1 ) );
+			sun.setAttribute( 'cy', sunPoint.y.toFixed( 1 ) );
 		}
+
+		// The travelled part of the arc is the same curve cut at t (de Casteljau).
+		var done = figure.querySelector( '.al-sun__done' );
 		if ( done ) {
-			done.style.strokeDasharray = t.toFixed( 4 ) + ' 1';
+			var control = lerp( P0, P1, t );
+			done.setAttribute( 'd', 'M40 170 Q' + control.x.toFixed( 1 ) + ' ' + control.y.toFixed( 1 ) + ' ' + sunPoint.x.toFixed( 1 ) + ' ' + sunPoint.y.toFixed( 1 ) );
 		}
 		figure.classList.add( 'is-live' );
 	}
