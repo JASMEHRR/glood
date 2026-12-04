@@ -1,0 +1,1754 @@
+/*
+Theme Name: Blue Jhasha Field
+Theme URI: https://bluejhasha.com
+Author: JasMehr
+Description: Blue Jhasha as one drenched field of blue lit like a noon sky: a calm Fraunces promise with one italic sun-yellow accent, offers on white photo cards, a dark facts band, and specks of sunlight that drift and burst as you scroll. Fraunces and Instrument Sans. Fully editable in the WordPress Site Editor.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bluejhasha
+*/
+
+:root {
+	--fl-blue: #14379A;
+	--fl-deep: #0B2463;
+	--fl-night: #0C0E14;
+	--fl-cream: #F4EEE3;
+	--fl-haze: #BFCBEB;
+	--fl-sun: #F2C230;
+	--fl-sun-pale: #F9E3A0;
+	--fl-rule: rgba(244, 238, 227, 0.18);
+	--fl-ink: #0C1530;
+	--fl-ink-soft: #4A5472;
+	--fl-white: #FFFFFF;
+	--fl-card-shadow: 0 2px 4px rgba(5, 14, 48, 0.25), 0 40px 70px -28px rgba(5, 14, 48, 0.65);
+	--fl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--fl-header-h: 76px;
+	--fl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Browser surfaces ---------- */
+html {
+	scroll-padding-top: calc(var(--fl-header-h) + 1rem);
+	scrollbar-color: var(--fl-haze) var(--fl-deep);
+}
+
+body {
+	/* Haikei's light, fading into the base blue so it never ends in an edge. */
+	background:
+		linear-gradient(180deg, rgba(20, 55, 154, 0) 45%, var(--fl-blue) 100%) center top / 100% 110svh no-repeat,
+		url("assets/svg/field-light.svg") center top / 100% 110svh no-repeat,
+		var(--fl-blue);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	caret-color: var(--fl-sun);
+	overflow-x: clip;
+}
+
+/* Film grain over the whole field, as on Paushtica. */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	background-image: var(--fl-grain);
+	opacity: 0.72;
+	mix-blend-mode: soft-light;
+	pointer-events: none;
+}
+
+.wp-site-blocks {
+	position: relative;
+	z-index: 1;
+}
+
+::selection {
+	background: var(--fl-sun);
+	color: var(--fl-ink);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid var(--fl-sun);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	transition: color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+	text-wrap: balance;
+	font-optical-sizing: auto;
+}
+
+h1 em, h2 em, h3 em, p em {
+	font-style: italic;
+	color: var(--fl-sun);
+}
+
+p, li {
+	text-wrap: pretty;
+}
+
+.fl-sub,
+.fl-hero__lead,
+.fl-final__text,
+.fl-mission__text {
+	text-wrap: balance;
+}
+
+.fl-hero__title em {
+	white-space: nowrap;
+}
+
+time, .wp-block-post-date, table {
+	font-variant-numeric: tabular-nums;
+}
+
+img {
+	height: auto;
+}
+
+/* ---------- Sunlight specks (drawn by the script) ---------- */
+.fl-specks {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+html[data-motion="off"] .fl-specks {
+	opacity: 0.6;
+}
+
+/* ---------- Buttons ---------- */
+.wp-block-button__link {
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+	box-shadow: 0 10px 30px -12px rgba(5, 14, 48, 0.6);
+}
+
+.fl-btn-sun .wp-block-button__link,
+.fl-btn-sun .wp-block-button__link:hover {
+	background: var(--fl-sun);
+	color: var(--fl-ink);
+}
+
+.fl-btn-sun .wp-block-button__link:hover {
+	background: var(--fl-sun-pale);
+}
+
+.fl-link {
+	margin: 0;
+}
+
+.fl-link a {
+	font-weight: 600;
+	color: var(--fl-cream);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(244, 238, 227, 0.5);
+	padding-bottom: 0.15rem;
+}
+
+.fl-link a:hover {
+	color: var(--fl-sun);
+	border-bottom-color: var(--fl-sun);
+}
+
+/* ---------- Header ---------- */
+.bj-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bj-site-header.is-scrolled {
+	background: rgba(13, 40, 112, 0.78);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	box-shadow: 0 1px 0 var(--fl-rule);
+}
+
+.admin-bar .bj-site-header {
+	top: 32px;
+}
+
+.bj-header__bar {
+	min-height: var(--fl-header-h);
+	gap: 1.5rem;
+}
+
+.bj-brand {
+	gap: 0.65rem;
+	flex: none;
+}
+
+.bj-brand__logo {
+	margin: 0;
+}
+
+.bj-brand__logo img {
+	display: block;
+	width: 36px !important;
+	border-radius: 50%;
+	background: var(--fl-white);
+}
+
+.bj-brand__name {
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+
+.bj-header__actions {
+	gap: 1.25rem;
+}
+
+.bj-nav .wp-block-navigation__container {
+	gap: clamp(0.75rem, 2vw, 2rem);
+}
+
+.bj-nav .wp-block-navigation-item__content {
+	color: var(--fl-haze);
+}
+
+.bj-nav .wp-block-navigation-item__content:hover,
+.bj-nav .current-menu-item > .wp-block-navigation-item__content {
+	color: var(--fl-cream);
+}
+
+.bj-nav .current-menu-item > .wp-block-navigation-item__content {
+	text-decoration: underline;
+	text-decoration-color: var(--fl-sun);
+}
+
+.bj-nav .bj-nav__contact {
+	display: none;
+}
+
+.bj-header__cta .wp-block-button__link,
+.bj-header__cta .wp-block-button__link:hover {
+	white-space: nowrap;
+	font-size: 0.9375rem;
+	padding: 0.65rem 1.15rem;
+	color: var(--fl-cream);
+	background: transparent;
+	box-shadow: inset 0 0 0 1px rgba(244, 238, 227, 0.55);
+}
+
+.bj-header__cta .wp-block-button__link:hover {
+	color: var(--fl-ink);
+	background: var(--fl-cream);
+}
+
+.bj-nav .wp-block-navigation__responsive-container-open {
+	width: 44px;
+	height: 44px;
+	align-items: center;
+	justify-content: center;
+	color: var(--fl-cream);
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px rgba(244, 238, 227, 0.45);
+}
+
+.bj-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: none;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--fl-deep);
+	color: var(--fl-cream);
+	padding: 1.25rem clamp(1.25rem, 5vw, 3rem);
+	--navigation-layout-justification-setting: center;
+	--navigation-layout-justify: center;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	align-items: center;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 1.1rem;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 2.25rem;
+	font-weight: 400;
+	color: var(--fl-cream);
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .bj-nav__contact {
+	display: flex;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .bj-nav__contact .wp-block-navigation-item__content {
+	font-style: italic;
+	color: var(--fl-sun);
+}
+
+/* The motion switch: a quiet text toggle with a sun dot. */
+.mp-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.4rem 0.2rem;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--fl-haze);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.mp-toggle:hover {
+	color: var(--fl-cream);
+}
+
+.mp-toggle__track {
+	position: relative;
+	width: 28px;
+	height: 16px;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px rgba(244, 238, 227, 0.45);
+}
+
+.mp-toggle__knob {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--fl-haze);
+	transition: transform 0.3s var(--fl-ease), background-color 0.2s ease;
+}
+
+.mp-toggle[aria-pressed="true"] .mp-toggle__knob {
+	transform: translateX(12px);
+	background: var(--fl-sun);
+}
+
+@media (max-width: 1100px) {
+	.bj-header__actions > .bj-header__cta {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.bj-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: inline-flex;
+	}
+	.bj-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.mp-toggle__label {
+		display: none;
+	}
+}
+
+/* ---------- Shared ---------- */
+.bj-main {
+	overflow-x: clip;
+}
+
+.bj-home > section {
+	margin-block: 0;
+}
+
+.fl-title {
+	margin: 0;
+	font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+	font-weight: 360;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.fl-sub {
+	max-width: 46ch;
+	margin-inline: auto !important;
+	color: var(--fl-haze);
+}
+
+.fl-head {
+	gap: 1rem 2rem;
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ---------- Opening ---------- */
+.fl-hero {
+	display: grid;
+	justify-items: center;
+	gap: 1.75rem;
+	padding-block: clamp(1.5rem, 4vh, 3.5rem) 0;
+}
+
+/* The Blue Jhasha mark on a white disc; it flies into the header as the page scrolls. */
+.fl-mark {
+	width: clamp(84px, 9vw, 116px);
+	aspect-ratio: 1;
+	display: block;
+	padding: clamp(9px, 1vw, 13px);
+	background: var(--fl-white);
+	border-radius: 50%;
+	box-shadow: var(--fl-card-shadow);
+	box-sizing: border-box;
+}
+
+.fl-mark img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* While the mark is away, its place in the header holds a faint copy. */
+html.bj-mark-away .bj-site-header .bj-brand__logo img {
+	opacity: 0.18;
+	filter: grayscale(1);
+}
+
+.bj-site-header .bj-brand__logo img {
+	transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* ---------- Pinned scenes (shared) ---------- */
+/* With motion on, a scene section grows to several screens tall and its stage stays
+   in view while the visitor scrolls through it. Without motion it is an ordinary block. */
+html[data-motion="on"] .bj-scene.is-pinned {
+	height: calc(var(--scene-len, 3) * 100svh);
+	padding-block: 0 !important;
+}
+
+html[data-motion="on"] .bj-scene.is-pinned .bj-scene__stage {
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	padding-top: calc(var(--fl-header-h) + 1.5rem);
+	padding-bottom: 1.5rem;
+	box-sizing: border-box;
+}
+
+.fl-hero > * {
+	margin-block: 0 !important;
+}
+
+.fl-hero__title {
+	max-width: 13ch;
+	font-size: clamp(3.1rem, 8.4vw, 8rem);
+	font-weight: 340;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+}
+
+.fl-hero__title em {
+	font-weight: 380;
+	letter-spacing: -0.03em;
+	padding-right: 0.04em;
+}
+
+.fl-hero__lead {
+	max-width: 44ch;
+	font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+	color: var(--fl-haze);
+}
+
+.fl-hero__actions {
+	gap: 1rem 1.5rem;
+}
+
+.fl-note {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9375rem;
+	color: var(--fl-haze);
+}
+
+.fl-note:not(.mp-text-loop--ready) li + li::before {
+	content: "\00B7";
+	margin-inline: 0.5rem;
+}
+
+.fl-note:not(.mp-text-loop--ready) li {
+	display: inline;
+}
+
+.fl-note a {
+	color: var(--fl-cream);
+}
+
+.fl-hero__card {
+	width: 100%;
+	max-width: 980px !important;
+	margin-top: clamp(1.5rem, 4vh, 3rem) !important;
+	padding: clamp(0.6rem, 1.2vw, 0.9rem);
+	background: var(--fl-white);
+	border-radius: 30px;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.fl-hero__photo {
+	margin: 0;
+}
+
+.fl-hero__photo img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 8;
+	object-fit: cover;
+	border-radius: 22px;
+}
+
+.fl-hero__photo figcaption {
+	margin: 0.6rem 0.4rem 0.1rem;
+	font-size: 0.8125rem;
+	text-align: left;
+	color: var(--fl-ink-soft);
+}
+
+/* ---------- Facts band ---------- */
+.fl-facts {
+	margin-top: clamp(4rem, 9vw, 7rem) !important;
+	background: var(--fl-night);
+}
+
+.fl-facts__list {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fl-facts__list li {
+	padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
+	font-size: 0.9375rem;
+	color: #A9B0C2;
+	border-left: 1px solid #262833;
+}
+
+.fl-facts__list li:first-child {
+	border-left: 0;
+}
+
+.fl-facts__list strong {
+	display: block;
+	margin-bottom: 0.2rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--fl-cream);
+}
+
+@media (max-width: 900px) {
+	.fl-facts__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.fl-facts__list li:nth-child(3) {
+		border-left: 0;
+	}
+	.fl-facts__list li:nth-child(n + 3) {
+		border-top: 1px solid #262833;
+	}
+}
+
+/* ---------- Light further down the field ---------- */
+/* Haikei's pools of light carry on below the opening, so the sky never goes flat. */
+.fl-offers,
+.fl-steps,
+.fl-final {
+	background-image:
+		radial-gradient(ellipse 55% 40% at 88% 18%, rgba(61, 114, 222, 0.55), transparent 70%),
+		radial-gradient(ellipse 50% 45% at 8% 82%, rgba(42, 95, 208, 0.45), transparent 72%);
+	background-repeat: no-repeat;
+}
+
+.fl-steps {
+	background-image:
+		radial-gradient(ellipse 50% 40% at 12% 30%, rgba(61, 114, 222, 0.5), transparent 70%),
+		radial-gradient(ellipse 45% 40% at 92% 85%, rgba(11, 36, 99, 0.55), transparent 72%);
+}
+
+.fl-final {
+	background-image:
+		radial-gradient(ellipse 60% 55% at 50% 40%, rgba(61, 114, 222, 0.6), transparent 72%);
+}
+
+/* ---------- Offer rows ---------- */
+.fl-offers {
+	padding-block: clamp(5rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+}
+
+.fl-offers__stage {
+	position: relative;
+	isolation: isolate;
+}
+
+.fl-offers__stage > * {
+	position: relative;
+	z-index: 1;
+	margin-block: 0 !important;
+}
+
+.fl-offers__stage > .fl-title {
+	margin-bottom: clamp(3rem, 7vw, 5rem) !important;
+}
+
+/* The sky: the tricity rooftops in blue, and the sun coming up behind them. */
+.fl-sky {
+	position: relative;
+	height: clamp(150px, 18vw, 230px);
+	margin: 0 calc(50% - 50vw) clamp(2rem, 5vw, 3.5rem) !important;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.fl-sky__city {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 50%;
+	object-fit: cover;
+	object-position: 50% 100%;
+}
+
+.fl-sky__sun {
+	position: absolute;
+	left: var(--sun-x, 72%);
+	top: var(--sun-y, 6%);
+	width: clamp(56px, 7vw, 104px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 38%, #FFF3C8 0%, var(--fl-sun) 58%, #E7A91F 100%);
+	transform: translate(-50%, 0);
+}
+
+.fl-sky {
+	background: linear-gradient(0deg, rgba(242, 194, 48, var(--fl-dawn, 0.12)) 0%, rgba(242, 194, 48, 0) 75%);
+	/* The rooftops dissolve into the field instead of ending in an edge. */
+	-webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+	mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+}
+
+.fl-offers.is-pinned .fl-sky {
+	height: 21svh;
+	margin-bottom: 1rem !important;
+}
+
+.fl-offers.is-pinned .fl-offers__stage > .fl-title {
+	margin-bottom: 0 !important;
+}
+
+.fl-offers:not(.is-pinned) .fl-count {
+	display: none;
+}
+
+.fl-offers.is-pinned .fl-rows {
+	margin-top: clamp(1rem, 2.5vh, 2rem) !important;
+}
+
+@media (max-height: 860px) {
+	.fl-offers.is-pinned .fl-row__big {
+		display: none;
+	}
+}
+
+.fl-count {
+	display: block;
+	margin-top: 0.35rem !important;
+	text-align: center;
+	font-size: 1.125rem;
+	font-style: italic;
+	font-weight: 380;
+	letter-spacing: 0;
+	color: var(--fl-haze);
+}
+
+.fl-count b {
+	font-weight: 380;
+	color: var(--fl-sun);
+}
+
+/* Pinned: the three rows share one place and take turns. */
+.fl-offers.is-pinned .fl-rows {
+	display: grid;
+}
+
+.fl-offers.is-pinned .fl-row {
+	grid-area: 1 / 1;
+	margin: 0 !important;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(24px);
+	transition: opacity 0.45s ease, transform 0.6s var(--fl-ease), visibility 0s linear 0.45s;
+}
+
+.fl-offers.is-pinned .fl-row.is-on {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition: opacity 0.5s ease 0.1s, transform 0.7s var(--fl-ease) 0.1s, visibility 0s;
+}
+
+.fl-offers.is-pinned .fl-card img {
+	aspect-ratio: auto;
+	height: min(40svh, 400px);
+}
+
+.fl-offers.is-pinned .fl-row__copy::before {
+	display: none;
+}
+
+/* The offer names sit a step under the section title while the scene is pinned. */
+.fl-offers.is-pinned .fl-row__title {
+	font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.fl-row {
+	gap: clamp(2rem, 5vw, 5rem) !important;
+	margin-block: 0 clamp(4.5rem, 10vw, 8rem) !important;
+}
+
+.fl-row--flip {
+	flex-direction: row-reverse;
+}
+
+.fl-card {
+	margin: 0;
+	padding: clamp(0.6rem, 1.2vw, 0.9rem);
+	background: var(--fl-white);
+	border-radius: 26px;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.fl-card figcaption,
+.fl-hero__photo figcaption {
+	margin: 0.55rem 0.4rem 0.05rem;
+	font-size: 0.8125rem;
+	text-align: left;
+	color: var(--fl-ink-soft);
+}
+
+.fl-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 5 / 4;
+	object-fit: cover;
+	border-radius: 18px;
+}
+
+.fl-row__copy {
+	position: relative;
+	display: grid;
+	gap: 1.25rem;
+}
+
+.fl-row__copy > * {
+	position: relative;
+	margin: 0 !important;
+}
+
+/* A ghost outline of what the offer is for, set faintly above the name at the column's right edge. */
+.fl-row__copy::before {
+	content: "";
+	position: absolute;
+	top: clamp(-7rem, -8vw, -5rem);
+	right: -1.5rem;
+	width: clamp(8rem, 11vw, 10rem);
+	aspect-ratio: 1;
+	background: var(--fl-icon) center / contain no-repeat;
+	opacity: 0.2;
+	pointer-events: none;
+}
+
+.fl-row--home .fl-row__copy {
+	--fl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F4EEE3' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M12 48 50 16l38 32'/%3E%3Cpath d='M20 42v44h60V42'/%3E%3Cpath d='M42 86V62h16v24'/%3E%3Cpath d='M30 38l14-12 6 5-14 12zM56 31l6-5 14 12-6 5z'/%3E%3C/svg%3E");
+}
+
+.fl-row--building .fl-row__copy {
+	--fl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F4EEE3' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M18 88V30h64v58'/%3E%3Cpath d='M12 88h76'/%3E%3Cpath d='M26 22h48l6 8H20z'/%3E%3Cpath d='M30 42h10v10H30zM45 42h10v10H45zM60 42h10v10H60zM30 60h10v10H30zM60 60h10v10H60zM45 64h10v24H45z'/%3E%3C/svg%3E");
+}
+
+.fl-row--school .fl-row__copy {
+	--fl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F4EEE3' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M14 88V50h72v38'/%3E%3Cpath d='M38 50V30l12-10 12 10v20'/%3E%3Ccircle cx='50' cy='34' r='5'/%3E%3Cpath d='M50 20V8h12l-3 4 3 4H50'/%3E%3Cpath d='M44 88V70h12v18M22 60h12v10H22zM66 60h12v10H66z'/%3E%3C/svg%3E");
+}
+
+.fl-row__title {
+	font-size: clamp(2.6rem, 5vw, 4.25rem);
+	font-weight: 380;
+	line-height: 0.98;
+	letter-spacing: -0.035em;
+}
+
+.fl-row__title a {
+	text-decoration: none;
+}
+
+.fl-row__title a:hover {
+	color: var(--fl-sun-pale);
+}
+
+.fl-row__who {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+	font-style: italic;
+	font-weight: 380;
+	line-height: 1.3;
+	color: #E6D8AE;
+}
+
+.fl-dots {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--fl-rule);
+}
+
+.fl-dots li {
+	position: relative;
+	padding: 0.85rem 0 0.85rem 1.5rem;
+	font-size: 1.0625rem;
+	color: #E3E7F3;
+	border-bottom: 1px solid var(--fl-rule);
+}
+
+.fl-dots li::before {
+	content: "";
+	position: absolute;
+	left: 0.15rem;
+	top: 1.35rem;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--fl-sun);
+}
+
+.fl-row__big {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+	font-weight: 360;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+@media (max-width: 781px) {
+	/* Photo first, then the words: the stacked order follows the page source. */
+	.fl-row--flip {
+		flex-direction: row;
+	}
+	.fl-offers.is-pinned .fl-card img {
+		height: 16svh;
+	}
+	.fl-offers.is-pinned .fl-sky {
+		height: 13svh;
+	}
+	.fl-offers.is-pinned .fl-row {
+		gap: 1rem !important;
+	}
+	.fl-offers.is-pinned .fl-row__copy {
+		gap: 0.8rem;
+	}
+	.fl-offers.is-pinned .fl-row__big,
+	.fl-offers.is-pinned .fl-card figcaption {
+		display: none;
+	}
+	.fl-offers.is-pinned .fl-row__title {
+		font-size: 2.25rem;
+	}
+	.fl-offers.is-pinned .fl-dots li {
+		padding-block: 0.55rem;
+		font-size: 0.9375rem;
+	}
+	.fl-offers.is-pinned .fl-offers__stage > .fl-title {
+		font-size: 1.9rem;
+	}
+	.fl-row__copy::before {
+		display: none;
+	}
+}
+
+/* ---------- Ribbon ---------- */
+.fl-ribbon {
+	overflow: hidden;
+	padding-block: 1.4rem;
+	border-top: 1px solid var(--fl-rule);
+	border-bottom: 1px solid var(--fl-rule);
+	--mp-speed: 40;
+}
+
+.fl-ribbon__track {
+	display: flex;
+	gap: 2.5rem;
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fl-ribbon__track li {
+	display: inline-flex;
+	align-items: center;
+	gap: 2.5rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	font-style: italic;
+	font-weight: 340;
+	white-space: nowrap;
+	color: var(--fl-cream);
+}
+
+.fl-ribbon__track li + li::before {
+	content: "";
+	width: 0.32em;
+	height: 0.32em;
+	border-radius: 50%;
+	background: var(--fl-sun);
+}
+
+/* Still, the ribbon sets its lines centred and lets long ones wrap. */
+html[data-motion="off"] .fl-ribbon__track {
+	flex-wrap: wrap;
+	justify-content: center;
+	width: auto;
+	row-gap: 0.4rem;
+	padding-inline: clamp(1rem, 5vw, 4rem);
+}
+
+html[data-motion="off"] .fl-ribbon__track li {
+	white-space: normal;
+	font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+}
+
+/* ---------- Steps ---------- */
+.fl-steps {
+	padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.fl-steps__stage > * {
+	margin-block: 0 !important;
+}
+
+.fl-steps .fl-sub {
+	margin-top: 1.25rem !important;
+}
+
+.fl-steps__body {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+	gap: clamp(2rem, 6vw, 5rem);
+	align-items: center;
+	margin: clamp(3rem, 6vw, 4.5rem) 0 !important;
+}
+
+.fl-steps__body > * {
+	margin: 0 !important;
+}
+
+/* The white card with the house: blue lines, panels landing one per step. */
+.fl-house {
+	box-sizing: border-box;
+	padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 2vw, 1.25rem);
+	background: var(--fl-white);
+	border-radius: 28px;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.bj-house {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.bj-house :where(.bj-house__line, .bj-house__ground, .bj-house__wire) {
+	fill: none;
+	stroke: var(--fl-ink);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.bj-house__ground {
+	stroke-dasharray: 2 6;
+	opacity: 0.5;
+}
+
+.bj-house__wall {
+	fill: #F3EEE4;
+	stroke: var(--fl-ink);
+	stroke-width: 1.6;
+	vector-effect: non-scaling-stroke;
+}
+
+.bj-house__roof {
+	fill: #C96A4B;
+}
+
+.bj-house__slot {
+	fill: rgba(255, 255, 255, 0.22);
+	stroke: rgba(255, 255, 255, 0.85);
+	stroke-width: 1;
+	stroke-dasharray: 3 4;
+	vector-effect: non-scaling-stroke;
+}
+
+.bj-house__panel polygon {
+	fill: var(--fl-blue);
+	stroke: var(--fl-ink);
+	stroke-width: 1.4;
+	vector-effect: non-scaling-stroke;
+}
+
+.bj-house__cells {
+	fill: none;
+	stroke: rgba(191, 211, 255, 0.7);
+	stroke-width: 0.8;
+	vector-effect: non-scaling-stroke;
+}
+
+.bj-house__panel {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+}
+
+.bj-house__panel[hidden] {
+	display: none;
+}
+
+.bj-house__window,
+.bj-house__door,
+.bj-house__box {
+	fill: #DCE3F2;
+	stroke: var(--fl-ink);
+	stroke-width: 1.6;
+	vector-effect: non-scaling-stroke;
+	transition: fill 0.5s ease;
+}
+
+.bj-house__door {
+	fill: var(--fl-deep);
+}
+
+.bj-house.is-on .bj-house__window {
+	fill: var(--fl-sun);
+}
+
+.bj-house.is-on .bj-house__box {
+	fill: var(--fl-sun-pale);
+}
+
+.fl-contents {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: fl-step;
+}
+
+.fl-contents li {
+	display: grid;
+	grid-template-columns: 2.75rem 1fr;
+	column-gap: 1rem;
+	padding-block: 1rem;
+	color: var(--fl-haze);
+	border-bottom: 1px solid var(--fl-rule);
+	counter-increment: fl-step;
+}
+
+.fl-contents li::before {
+	content: counter(fl-step);
+	grid-row: span 2;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 2rem;
+	font-style: italic;
+	font-weight: 340;
+	line-height: 1;
+	color: var(--fl-sun);
+}
+
+.fl-contents strong {
+	display: block;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.45rem;
+	font-weight: 420;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+	color: var(--fl-cream);
+}
+
+.fl-progress {
+	display: none;
+	gap: 0.4rem;
+	margin-top: 1.5rem;
+}
+
+.fl-progress span {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(244, 238, 227, 0.6);
+	transition: background-color 0.3s ease;
+}
+
+.fl-progress span.is-done {
+	background: var(--fl-sun);
+	box-shadow: none;
+}
+
+/* Pinned: one step at a time, set large beside the house. */
+html[data-motion="on"] .fl-steps.is-pinned .bj-scene__stage {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.fl-steps.is-pinned .fl-steps__body {
+	margin: clamp(1.5rem, 4vh, 3rem) 0 !important;
+}
+
+.fl-steps.is-pinned .fl-contents li:not(.is-current) {
+	display: none;
+}
+
+.fl-steps.is-pinned .fl-contents li {
+	grid-template-columns: 1fr;
+	row-gap: 0.75rem;
+	border: 0;
+	font-size: 1.25rem;
+}
+
+.fl-steps.is-pinned .fl-contents li::before {
+	content: attr(data-n);
+	grid-row: auto;
+	font-size: clamp(4.5rem, 9vw, 7.5rem);
+	font-weight: 300;
+}
+
+.fl-steps.is-pinned .fl-contents strong {
+	font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+	letter-spacing: -0.03em;
+}
+
+.fl-steps.is-pinned .fl-progress {
+	display: flex;
+}
+
+.fl-steps.is-pinned .fl-sub {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	.fl-steps__body {
+		grid-template-columns: 1fr;
+	}
+	.fl-steps.is-pinned .fl-steps__body {
+		gap: 1.25rem;
+		margin-top: 1.25rem !important;
+	}
+	.fl-steps.is-pinned .fl-house {
+		width: min(100%, 34svh * 1.45);
+		margin-inline: auto !important;
+		padding: 1rem;
+	}
+	.fl-steps.is-pinned .fl-contents li::before {
+		font-size: 3.5rem;
+	}
+	.fl-steps.is-pinned .fl-contents strong {
+		font-size: 2rem;
+	}
+	.fl-steps.is-pinned .fl-contents li {
+		font-size: 1.0625rem;
+	}
+}
+
+/* ---------- Mission ---------- */
+.fl-mission {
+	padding-block: clamp(4rem, 9vw, 7rem);
+	background: linear-gradient(180deg, transparent, rgba(11, 36, 99, 0.55) 30%, rgba(11, 36, 99, 0.55) 70%, transparent);
+}
+
+.fl-mission > * {
+	margin-block: 0;
+}
+
+.fl-mission__title {
+	max-width: 18ch;
+	margin-inline: auto !important;
+	font-size: clamp(2.5rem, 5.8vw, 5rem);
+	font-weight: 340;
+	line-height: 1;
+	letter-spacing: -0.035em;
+}
+
+.fl-mission__text {
+	max-width: 58ch;
+	margin: 1.75rem auto 0 !important;
+	font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+	color: var(--fl-haze);
+}
+
+.fl-model {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1rem, 3vw, 2.5rem);
+	margin: clamp(3rem, 6vw, 4rem) auto 2.5rem !important;
+	padding: 0;
+	list-style: none;
+	counter-reset: fl-model;
+	text-align: center;
+}
+
+.fl-model li {
+	color: var(--fl-haze);
+	counter-increment: fl-model;
+}
+
+.fl-model li::before {
+	content: counter(fl-model);
+	display: block;
+	margin-bottom: 0.5rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 2.25rem;
+	font-style: italic;
+	font-weight: 300;
+	line-height: 1;
+	color: var(--fl-sun);
+}
+
+.fl-model strong {
+	display: block;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.5rem;
+	font-weight: 420;
+	color: var(--fl-cream);
+}
+
+@media (max-width: 781px) {
+	.fl-model {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- News ---------- */
+.fl-news {
+	padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+/* Only the row gap: core's grid maths uses the column gap to decide how many columns fit. */
+.fl-news__list {
+	row-gap: 1.75rem !important;
+}
+
+.fl-news__item {
+	height: 100%;
+	padding: 0.6rem 0.6rem 1.4rem;
+	color: var(--fl-ink);
+	background: var(--fl-white);
+	border-radius: 22px;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.fl-news__item > * {
+	margin-block: 0;
+}
+
+.fl-news__img img {
+	border-radius: 16px;
+}
+
+.fl-news__date {
+	margin-top: 1rem !important;
+	padding-inline: 0.6rem;
+	color: var(--fl-ink-soft) !important;
+}
+
+.fl-news__title {
+	margin-top: 0.35rem !important;
+	padding-inline: 0.6rem;
+	font-size: 1.4rem;
+	font-weight: 420;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+}
+
+.fl-news__title a {
+	color: var(--fl-ink) !important;
+}
+
+.fl-news__title a:hover {
+	color: var(--fl-blue) !important;
+	text-decoration: underline;
+}
+
+/* ---------- Idea ---------- */
+.fl-idea {
+	padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.fl-idea > * {
+	margin-block: 0;
+}
+
+.fl-idea__text {
+	max-width: 30ch;
+	margin-inline: auto !important;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	font-weight: 340;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.fl-idea .fl-link {
+	margin-top: 1.5rem !important;
+}
+
+/* ---------- Final ---------- */
+.fl-final {
+	padding-block: clamp(5rem, 11vw, 9rem);
+}
+
+.fl-final > * {
+	margin-block: 0;
+}
+
+.fl-final__title {
+	max-width: 12ch;
+	margin-inline: auto !important;
+	font-size: clamp(3rem, 8vw, 7rem);
+	font-weight: 340;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+}
+
+.fl-final__text {
+	max-width: 44ch;
+	margin: 1.5rem auto 0 !important;
+	font-size: 1.1875rem;
+	color: var(--fl-haze);
+}
+
+.fl-final__actions {
+	margin-top: 2.25rem !important;
+}
+
+.fl-final__alt {
+	margin-top: 1.25rem !important;
+	color: var(--fl-haze);
+}
+
+.fl-final__alt a {
+	color: var(--fl-cream);
+}
+
+/* ---------- Footer ---------- */
+.bj-site-footer {
+	position: relative;
+	z-index: 1;
+	background: var(--fl-deep);
+	border-top: 1px solid var(--fl-rule);
+}
+
+.bj-footer {
+	padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+}
+
+.bj-site-footer a {
+	color: var(--fl-cream);
+	text-decoration: none;
+}
+
+.bj-site-footer a:hover {
+	color: var(--fl-sun);
+}
+
+.bj-footer__cols {
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.bj-footer__about {
+	max-width: 36ch;
+	margin-top: 1rem;
+	color: var(--fl-haze);
+}
+
+.bj-footer__heading {
+	margin-bottom: 1rem;
+	font-size: 1.25rem;
+	font-style: italic;
+	font-weight: 380;
+	color: var(--fl-sun);
+}
+
+.bj-footer__links {
+	display: grid;
+	gap: 0.6rem;
+	padding: 0;
+	list-style: none;
+}
+
+.bj-social {
+	margin-top: 1.25rem;
+	gap: 0.5rem;
+}
+
+.bj-social .wp-social-link {
+	color: var(--fl-cream) !important;
+	background: transparent !important;
+	box-shadow: inset 0 0 0 1px rgba(244, 238, 227, 0.4);
+}
+
+.bj-footer__bottom {
+	margin-top: clamp(2.5rem, 6vw, 4rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--fl-rule);
+	font-size: 0.875rem;
+	color: var(--fl-haze);
+}
+
+/* ---------- Inner pages ---------- */
+.bj-page-head {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
+}
+
+.bj-page-title {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 360;
+	line-height: 1;
+	max-width: 20ch;
+}
+
+/* Long client pages read on a white sheet. The colour presets switch to their light-page
+   meaning inside it, so boxes the client coloured keep readable text. */
+.bj-content {
+	--wp--preset--color--foreground: #0C1530;
+	--wp--preset--color--background: #FFFFFF;
+	--wp--preset--color--muted: #4A5472;
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--70);
+	color: var(--fl-ink);
+	background: var(--fl-white);
+	border-radius: 32px 32px 0 0;
+}
+
+.bj-content :where(h1, h2, h3, h4, h5, h6) {
+	color: var(--fl-ink);
+}
+
+.bj-content a:where(:not(.wp-element-button)) {
+	color: var(--fl-blue);
+}
+
+.bj-content a:where(:not(.wp-element-button)):hover {
+	color: var(--fl-ink);
+}
+
+.bj-content .wp-block-button__link {
+	color: var(--fl-white);
+	background: var(--fl-blue);
+}
+
+.bj-content img {
+	border-radius: 16px;
+}
+
+.bj-content .has-background {
+	border-radius: 18px;
+}
+
+.bj-content .wp-block-columns.has-background,
+.bj-content .wp-block-group.has-background {
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Existing pages put dark backgrounds on boxes without picking a text colour,
+   because the previous theme switched the text to white automatically. */
+.bj-main :where(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-background-background-color):not(.has-text-color) {
+	color: var(--fl-cream);
+}
+
+.bj-content .has-background-background-color:not(.has-text-color) {
+	color: var(--fl-ink);
+}
+
+.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}
+
+.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) a:where(:not(.wp-element-button)) {
+	color: var(--fl-sun-pale);
+}
+
+.bj-content table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.bj-content th,
+.bj-content td {
+	border: 1px solid rgba(12, 21, 48, 0.2);
+	padding: 0.6rem 0.8rem;
+	text-align: left;
+}
+
+.bj-content :where(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="search"], select, textarea) {
+	width: 100%;
+	max-width: 100%;
+	font: inherit;
+	color: var(--fl-ink);
+	background: #F6F7FB;
+	border: 1px solid rgba(12, 21, 48, 0.25);
+	border-radius: 12px;
+	padding: 0.8rem 1rem;
+}
+
+.bj-search .wp-block-search__input {
+	font: inherit;
+	color: var(--fl-cream);
+	background: rgba(11, 36, 99, 0.6);
+	border: 1px solid var(--fl-rule);
+	border-radius: 999px;
+	padding: 0.8rem 1.2rem;
+}
+
+.bj-content :where(input, select, textarea):focus,
+.bj-search .wp-block-search__input:focus {
+	outline: 2px solid var(--fl-sun);
+	outline-offset: 2px;
+}
+
+.bj-content :where(input, textarea)::placeholder {
+	color: #636D88;
+}
+
+.bj-content label {
+	font-weight: 600;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]) {
+	font: inherit;
+	font-weight: 600;
+	color: var(--fl-white);
+	background: var(--fl-blue);
+	border: 0;
+	border-radius: 999px;
+	padding: 0.9rem 1.5rem;
+	cursor: pointer;
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]):hover {
+	background: var(--fl-deep);
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]):disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.bj-search {
+	max-width: 32rem;
+}
+
+.bj-search .wp-block-search__inside-wrapper {
+	gap: 0.75rem;
+}
+
+.bj-search .wp-block-search__button {
+	margin-left: 0;
+}
+
+/* ---------- News pages ---------- */
+.bj-article__head {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+}
+
+.bj-article__head > * + * {
+	margin-block-start: 1rem;
+}
+
+.bj-arrow-link a {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bj-article__title {
+	font-size: var(--wp--preset--font-size--larger);
+	font-weight: 380;
+	line-height: 1.02;
+}
+
+.bj-article__img {
+	margin-block: var(--wp--preset--spacing--40) 0 !important;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.bj-article__nav {
+	border-top: 1px solid rgba(12, 21, 48, 0.15);
+	padding: 2rem 0 var(--wp--preset--spacing--70);
+	gap: 1rem;
+	font-weight: 600;
+}
+
+.bj-cards {
+	row-gap: 2.5rem;
+}
+
+.bj-cards > li {
+	margin: 0;
+}
+
+.bj-cards > li > * {
+	margin-block: 0;
+}
+
+.bj-card__img {
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: var(--fl-card-shadow);
+}
+
+.bj-card__date {
+	margin-top: 1rem !important;
+}
+
+.bj-card__title {
+	margin-top: 0.35rem !important;
+	font-size: 1.4rem;
+	font-weight: 420;
+	line-height: 1.15;
+}
+
+.bj-pagination {
+	margin-top: var(--wp--preset--spacing--60);
+	padding-bottom: var(--wp--preset--spacing--70);
+	font-weight: 600;
+}
+
+.bj-results {
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.bj-results .wp-block-post-template > li {
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--fl-rule);
+}
+
+.bj-results__title {
+	font-size: 1.5rem;
+}
+
+.bj-404 {
+	padding-block: var(--wp--preset--spacing--80);
+}
+
+.bj-404 > * + * {
+	margin-block-start: 1.25rem;
+}
+
+/* ---------- Motion primitives (shared mechanics) ---------- */
+/* Group blocks space their children; elements the scripts add sit outside that rhythm. */
+:where(.mp-spotlight__light, .mp-border-trail__mask, .ss-handle, .ss-size) {
+	margin: 0 !important;
+}
+
+html.mp-js[data-motion="on"]:not(.mp-failsafe) :is(.mp-text-effect, .mp-in-view, .mp-stagger):not(.mp-done) {
+	opacity: 0;
+}
+
+.mp-word {
+	display: inline-block;
+	white-space: pre;
+}
+
+.mp-char {
+	display: inline-block;
+}
+
+.mp-tilt {
+	will-change: transform;
+}
+
+.mp-spotlight {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.mp-spotlight__light {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	width: var(--mp-spot-size, 200px);
+	height: var(--mp-spot-size, 200px);
+	border-radius: 50%;
+	background: radial-gradient(circle at center, var(--mp-spot, rgba(255, 255, 255, 0.25)), transparent 80%);
+	filter: blur(24px);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+.mp-border-trail {
+	position: relative;
+}
+
+.mp-border-trail__mask {
+	position: absolute;
+	inset: -1px;
+	border: 1px solid transparent;
+	border-radius: inherit;
+	pointer-events: none;
+	-webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+	mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+	-webkit-mask-clip: padding-box, border-box;
+	mask-clip: padding-box, border-box;
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+}
+
+.mp-border-trail__trail {
+	position: absolute;
+	width: 60px;
+	aspect-ratio: 1;
+	offset-path: rect(0 auto auto 0 round 60px);
+	background: var(--mp-trail, #FFFFFF);
+}
+
+/* The slider's copies only exist for the loop; with motion off the list shows once. */
+html[data-motion="off"] .mp-slider [aria-hidden="true"] {
+	display: none;
+}
+
+.mp-text-loop--ready {
+	display: inline-grid;
+}
+
+.mp-text-loop--ready > * {
+	grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
