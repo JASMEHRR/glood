@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Two designs for the new Blue Jhasha website</title>
+<title>Six designs for the new Blue Jhasha website</title>
 <style>
 	:root {
 		--ink: #15191d;
-		--muted: #5a636b;
+		--muted: #535c64;
 		--paper: #f4f5f3;
 		--line: #d9ddda;
 		--card: #ffffff;
@@ -26,57 +26,52 @@
 	::selection { background: var(--sun); color: var(--ink); }
 	a { color: inherit; }
 	a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
-	.wrap { max-width: 1160px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem); }
-	header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+	.wrap { max-width: 1240px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem); }
+	header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
 	header img { width: 40px; height: auto; display: block; }
 	header p { margin: 0; font-weight: 600; }
-	h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; max-width: 18ch; text-wrap: balance; }
-	.intro { color: var(--muted); max-width: 62ch; margin: 0 0 clamp(2.5rem, 6vw, 4rem); }
-	.designs { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
+	.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+	h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; max-width: 16ch; text-wrap: balance; }
+	.intro { color: var(--muted); max-width: 60ch; margin: 0; }
+	.tour {
+		display: inline-flex; align-items: center; gap: 0.6rem;
+		padding: 0.9rem 1.3rem; border-radius: 10px;
+		background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; white-space: nowrap;
+	}
+	.tour:hover { background: #000; }
+	.tour svg, .open svg { width: 1.1em; height: 1.1em; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+	.tour:hover svg { transform: translateX(4px); }
+	.designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; counter-reset: design; }
 	.design {
-		display: grid;
-		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-		gap: clamp(1.25rem, 3vw, 2.5rem);
-		align-items: center;
-		padding: clamp(1rem, 2.5vw, 1.5rem);
-		background: var(--card);
-		border: 1px solid var(--line);
-		border-radius: 14px;
+		display: flex; flex-direction: column; gap: 1.1rem; height: 100%;
+		padding: clamp(0.9rem, 2vw, 1.25rem) clamp(0.9rem, 2vw, 1.25rem) 1.4rem;
+		background: var(--card); border: 1px solid var(--line); border-radius: 14px;
 		text-decoration: none;
 		transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 	.design:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(21, 25, 29, 0.06), 0 18px 36px -18px rgba(21, 25, 29, 0.35); }
-	.shots { position: relative; }
+	.shots { position: relative; margin-bottom: 0.5rem; }
 	.shots .desk { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 	.shots .phone {
-		position: absolute; right: 4%; bottom: -6%; width: 22%; height: auto;
-		border-radius: 12px; border: 4px solid var(--ink); background: var(--ink);
+		position: absolute; right: 4%; bottom: -8%; width: 20%; height: auto;
+		border-radius: 10px; border: 4px solid var(--ink); background: var(--ink);
 		box-shadow: 0 12px 24px -12px rgba(21, 25, 29, 0.5);
 	}
-	.body h2 { font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
-	.body .kind { margin: 0 0 0.9rem; font-weight: 600; color: var(--muted); }
-	.body p { margin: 0 0 1rem; color: var(--muted); max-width: 40ch; }
-	.open {
-		display: inline-flex; align-items: center; gap: 0.5rem;
-		padding: 0.75rem 1.1rem; border-radius: 8px;
-		background: var(--ink); color: #fff; font-weight: 600;
-	}
-	.open svg { width: 1.1em; height: 1.1em; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+	.body { display: grid; gap: 0.4rem; padding: 0 0.25rem; }
+	.body h2 { font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+	.num { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; margin-right: 0.35rem; }
+	.body p { margin: 0; color: var(--muted); max-width: 46ch; }
+	.flag { justify-self: start; margin-top: 0.15rem; padding: 0.2rem 0.55rem; font-size: 0.8125rem; font-weight: 650; color: #5c4200; background: #fdf0c8; border-radius: 999px; }
+	.open { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.4rem; font-weight: 650; }
 	.design:hover .open svg { transform: translateX(4px); }
-	.link { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
-	.earlier { margin-top: clamp(2.5rem, 6vw, 4rem); }
-	.earlier h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
-	.earlier ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-	.earlier a { color: var(--muted); text-underline-offset: 0.2em; }
-	.earlier a:hover { color: var(--ink); }
-	footer { margin-top: clamp(2rem, 5vw, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
-	footer p { margin: 0 0 0.4rem; max-width: 70ch; }
-	@media (max-width: 760px) {
-		.design { grid-template-columns: 1fr; }
-		.shots { margin-bottom: 1.25rem; }
+	.link { font-size: 0.875rem; color: var(--muted); }
+	footer { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+	footer p { margin: 0 0 0.4rem; max-width: 72ch; }
+	@media (max-width: 820px) {
+		.designs { grid-template-columns: 1fr; }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.design, .open svg { transition: none; }
+		.design, .tour svg, .open svg { transition: none; }
 	}
 </style>
 </head>
@@ -87,52 +82,98 @@
 		<p>Blue Jhasha Group</p>
 	</header>
 
-	<h1>Two designs for the new Blue Jhasha website</h1>
-	<p class="intro">Each design is a complete WordPress theme with the same pages, news and content as bluejhasha.com today. Scroll slowly through each one: the logo flies into the menu, the sun rises over the city as the offers appear, and a roof fills with solar panels step by step. Open both on a phone and on a laptop, then choose the direction to take forward. Forms are switched off in these previews.</p>
+	<div class="top">
+		<div>
+			<h1>Six designs for the new Blue Jhasha website</h1>
+			<p class="intro">Each design is a complete WordPress theme with the same pages, news and content as bluejhasha.com today. Open any one, or take the tour: a bar at the top of every page moves to the previous or next design. Try each on a phone and on a laptop, then choose the direction to take forward. Forms are switched off in these previews.</p>
+		</div>
+		<a class="tour" href="/bluejhasha-plan-v6t3/">Start the tour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+	</div>
 
-	<div class="designs">
-		<a class="design" href="/bluejhasha-studio-k4r7/">
+	<ol class="designs">
+		<li><a class="design" href="/bluejhasha-plan-v6t3/">
 			<div class="shots">
-				<img class="desk" src="studio.webp" width="960" height="600" alt="Professional design: the headline Put the sun to work on your roof in a gold selection frame beside the Blue Jhasha mark, on a dark studio canvas with rulers">
+				<img class="desk" src="plan.webp" width="960" height="600" alt="The sector plan: a drawing of Chandigarh's sector grid with roofs lit in amber and wired into one power plant, beside a title block reading One power plant, spread across the city's roofs">
+				<img class="phone" src="plan-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2><span class="num">1</span>The sector plan</h2>
+				<span class="flag">Built from Blue Jhasha's own work</span>
+				<p>Chandigarh's sector plan drawn as Blue Jhasha's Virtual Solar Power Plant. Roofs light up and wire into one plant, and scrolling zooms from the city to a single 700 sq ft roof.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-plan</span>
+			</div>
+		</a></li>
+
+		<li><a class="design" href="/bluejhasha-studio-k4r7/">
+			<div class="shots">
+				<img class="desk" src="studio.webp" width="960" height="600" alt="The design studio: the headline Put the sun to work on your roof in a gold selection frame beside the Blue Jhasha mark, on a dark canvas with rulers">
 				<img class="phone" src="studio-phone.webp" width="260" height="563" alt="">
 			</div>
 			<div class="body">
-				<h2>Professional</h2>
-				<p class="kind">The design studio</p>
-				<p>Dark and precise. The site reads like a survey sheet on a design canvas, with rulers, a measured headline, gold and cream panels, and a gold sun rising over the rooftops.</p>
-				<span class="open">Open the Professional design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<h2><span class="num">2</span>The design studio</h2>
+				<p>Dark and precise, like a design canvas with rulers. The logo flies into the menu, a gold sun rises over the rooftops, and a roof fills with panels step by step.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 				<span class="link">glood.vercel.app/bluejhasha-studio</span>
 			</div>
-		</a>
+		</a></li>
 
-		<a class="design" href="/bluejhasha-field-m9d2/">
+		<li><a class="design" href="/bluejhasha-field-m9d2/">
 			<div class="shots">
-				<img class="desk" src="field.webp" width="960" height="600" alt="Minimal design: the headline Every roof gets sun, Make yours work in a large serif on a deep blue field, with a white photo card below">
+				<img class="desk" src="field.webp" width="960" height="600" alt="The blue field: the headline Every roof gets sun, Make yours work in a large serif on deep blue, with a white photo card below">
 				<img class="phone" src="field-phone.webp" width="260" height="563" alt="">
 			</div>
 			<div class="body">
-				<h2>Minimal</h2>
-				<p class="kind">The blue field</p>
-				<p>Calm and refined. One field of Blue Jhasha blue with drifting specks of sunlight, a large serif promise, and each offer on a white photo card.</p>
-				<span class="open">Open the Minimal design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<h2><span class="num">3</span>The blue field</h2>
+				<p>Calm and refined. One field of blue with drifting specks of sunlight, a large serif promise, and each offer on a white photo card.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 				<span class="link">glood.vercel.app/bluejhasha-field</span>
 			</div>
-		</a>
-	</div>
+		</a></li>
 
-	<section class="earlier" aria-labelledby="earlier-title">
-		<h2 id="earlier-title">Earlier designs</h2>
-		<ul>
-			<li><a href="/bluejhasha-site-q5n8/">First design</a></li>
-			<li><a href="/bluejhasha-minimal-w3k9/">Sun almanac</a></li>
-			<li><a href="/bluejhasha-pro-h6t2/">Sign board</a></li>
-			<li><a href="/bluejhasha-bold-p8x4/">Sticker sheet</a></li>
-		</ul>
-	</section>
+		<li><a class="design" href="/bluejhasha-minimal-w3k9/">
+			<div class="shots">
+				<img class="desk" src="minimal.webp" width="960" height="600" alt="The sun almanac: the headline Solar made simple above a sun path showing today's sunrise and sunset in Chandigarh">
+				<img class="phone" src="minimal-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2><span class="num">4</span>The sun almanac</h2>
+				<p>Quiet and minimal. A thin line traces today's real sun over Chandigarh, and the three offers are ruled like almanac entries.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-minimal</span>
+			</div>
+		</a></li>
+
+		<li><a class="design" href="/bluejhasha-pro-h6t2/">
+			<div class="shots">
+				<img class="desk" src="pro.webp" width="960" height="600" alt="The sign board: the headline Find your way to rooftop solar beside three blue enamel signs for homeowners, building owners and schools">
+				<img class="phone" src="pro-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2><span class="num">5</span>The sign board</h2>
+				<p>Clear and corporate. Blue enamel road signs point homeowners, building owners and schools to their own offer.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-pro</span>
+			</div>
+		</a></li>
+
+		<li><a class="design" href="/bluejhasha-bold-p8x4/">
+			<div class="shots">
+				<img class="desk" src="bold.webp" width="960" height="600" alt="The sticker sheet: the headline Put the sun to work on your roof beside three colourful offer stickers on a phulkari cloth">
+				<img class="phone" src="bold-phone.webp" width="260" height="563" alt="">
+			</div>
+			<div class="body">
+				<h2><span class="num">6</span>The sticker sheet</h2>
+				<p>Loud and playful. Bold die-cut stickers with black outlines on Punjabi phulkari embroidery.</p>
+				<span class="open">Open the design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+				<span class="link">glood.vercel.app/bluejhasha-bold</span>
+			</div>
+		</a></li>
+	</ol>
 
 	<footer>
-		<p>Design previews only. These are not the live bluejhasha.com site, and they are hidden from search engines.</p>
-		<p>The chosen design is installed on WordPress.com through a private staging copy first, so the live site only changes after approval.</p>
+		<p>The very first draft is still online at <a href="/bluejhasha-site-q5n8/">glood.vercel.app/bluejhasha-site</a>.</p>
+		<p>Design previews only. These are not the live bluejhasha.com site, and they are hidden from search engines. The chosen design is installed on WordPress.com through a private staging copy first, so the live site only changes after approval.</p>
 	</footer>
 </div>
 </body>

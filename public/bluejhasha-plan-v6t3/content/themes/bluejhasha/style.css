@@ -1,0 +1,1781 @@
+/*
+Theme Name: Blue Jhasha Plan
+Theme URI: https://bluejhasha.com
+Author: JasMehr
+Description: Blue Jhasha drawn from its own work: Chandigarh's sector plan as one Virtual Solar Power Plant. Whiteprint plan paper, ink-blue linework, stencil lettering, and solar amber for the roofs that join the plant. Scrolling the opening zooms from the city to one 700 sq ft roof. Fully editable in the WordPress Site Editor.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bluejhasha
+*/
+
+:root {
+	--pl-paper: #EEF2F4;
+	--pl-sheet: #FFFFFF;
+	--pl-grid: rgba(29, 58, 138, 0.07);
+	--pl-ink: #12224D;
+	--pl-blue: #1D3A8A;
+	--pl-pencil: #4A5A7A;
+	--pl-rule: rgba(29, 58, 138, 0.28);
+	--pl-amber: #F5A524;
+	--pl-amber-deep: #B87300;
+	--pl-amber-pale: #FBE3B0;
+	--pl-water: #2E8FA8;
+	--pl-green: #6B9A72;
+	--pl-header-h: 68px;
+	--pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--pl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+	--pl-hatch: repeating-linear-gradient(45deg, var(--pl-amber) 0 3px, transparent 3px 7px);
+}
+
+/* ---------- Browser surfaces ---------- */
+html {
+	scroll-padding-top: calc(var(--pl-header-h) + 1rem);
+	scrollbar-color: var(--pl-blue) var(--pl-paper);
+}
+
+body {
+	background-color: var(--pl-paper);
+	background-image:
+		linear-gradient(var(--pl-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px);
+	background-size: 24px 24px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	caret-color: var(--pl-blue);
+	overflow-x: clip;
+}
+
+::selection {
+	background: var(--pl-amber);
+	color: var(--pl-ink);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid var(--pl-blue);
+	outline-offset: 3px;
+}
+
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+}
+
+h1, h2, h3, h4 {
+	text-wrap: balance;
+	text-transform: uppercase;
+}
+
+p, li {
+	text-wrap: pretty;
+}
+
+time, .wp-block-post-date, table, code {
+	font-variant-numeric: tabular-nums;
+}
+
+img {
+	height: auto;
+}
+
+/* ---------- Buttons and links ---------- */
+.wp-block-button__link {
+	border: 1.5px solid var(--pl-ink);
+	transition: background-color 0.2s ease, transform 0.2s var(--pl-ease);
+}
+
+.pl-textlink {
+	margin: 0;
+}
+
+.pl-textlink a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-weight: 700;
+	color: var(--pl-blue);
+	text-decoration: none;
+	border-bottom: 1.5px solid var(--pl-blue);
+	padding-bottom: 0.1rem;
+}
+
+.pl-textlink a::after {
+	content: "";
+	width: 1em;
+	height: 1em;
+	background: currentColor;
+	-webkit-mask: var(--pl-arrow) center / contain no-repeat;
+	mask: var(--pl-arrow) center / contain no-repeat;
+	transition: transform 0.25s var(--pl-ease);
+}
+
+.pl-textlink a:hover {
+	color: var(--pl-ink);
+	border-bottom-color: var(--pl-ink);
+}
+
+.pl-textlink a:hover::after {
+	transform: translateX(4px);
+}
+
+/* ---------- Header: the sheet's top strip ---------- */
+.bj-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--pl-paper);
+	border-bottom: 1.5px solid var(--pl-blue);
+}
+
+.admin-bar .bj-site-header {
+	top: 32px;
+}
+
+.bj-header__bar {
+	min-height: var(--pl-header-h);
+	gap: 1.5rem;
+}
+
+.bj-brand {
+	gap: 0.6rem;
+	flex: none;
+}
+
+.bj-brand__logo {
+	margin: 0;
+}
+
+.bj-brand__logo img {
+	display: block;
+	width: 36px !important;
+}
+
+.bj-brand__name {
+	margin: 0;
+	letter-spacing: 0.03em;
+}
+
+.bj-header__actions {
+	gap: 1.25rem;
+}
+
+.bj-nav .wp-block-navigation__container {
+	gap: clamp(0.75rem, 1.8vw, 1.75rem);
+}
+
+.bj-nav .wp-block-navigation-item__content {
+	color: var(--pl-ink);
+}
+
+.bj-nav .wp-block-navigation-item__content:hover,
+.bj-nav .current-menu-item > .wp-block-navigation-item__content {
+	color: var(--pl-blue);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.35em;
+}
+
+.bj-nav .bj-nav__contact {
+	display: none;
+}
+
+.bj-header__cta .wp-block-button__link {
+	white-space: nowrap;
+	font-size: 0.9375rem;
+	padding: 0.6rem 1rem;
+}
+
+.bj-nav .wp-block-navigation__responsive-container-open {
+	width: 44px;
+	height: 44px;
+	align-items: center;
+	justify-content: center;
+	color: var(--pl-ink);
+	border: 1.5px solid var(--pl-ink);
+}
+
+.bj-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: none;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--pl-paper);
+	padding: 1.25rem clamp(1.25rem, 5vw, 3rem);
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	align-items: stretch;
+	width: 100%;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 0;
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	display: block;
+	width: 100%;
+	padding: 0.9rem 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 2rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--pl-rule);
+}
+
+.bj-nav .wp-block-navigation__responsive-container.is-menu-open .bj-nav__contact {
+	display: block;
+}
+
+/* The motion switch, drawn as a drafting toggle. */
+.mp-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.35rem 0.2rem;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--pl-ink);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.mp-toggle__track {
+	position: relative;
+	width: 30px;
+	height: 16px;
+	border: 1.5px solid var(--pl-ink);
+}
+
+.mp-toggle__knob {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 9px;
+	height: 9px;
+	background: var(--pl-pencil);
+	transition: transform 0.25s var(--pl-ease), background-color 0.2s ease;
+}
+
+.mp-toggle[aria-pressed="true"] .mp-toggle__knob {
+	transform: translateX(14px);
+	background: var(--pl-ink);
+}
+
+@media (max-width: 1100px) {
+	.bj-header__actions > .bj-header__cta {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.bj-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: inline-flex;
+	}
+	.bj-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.mp-toggle__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+}
+
+/* ---------- Shared ---------- */
+.bj-main {
+	overflow-x: clip;
+}
+
+.bj-home > section {
+	margin-block: 0;
+}
+
+.pl-head {
+	display: grid;
+	gap: 0.9rem;
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.pl-head > * {
+	margin: 0 !important;
+}
+
+.pl-head--row {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+}
+
+.pl-h2 {
+	margin: 0;
+	max-width: 18ch;
+	font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+	line-height: 0.92;
+	color: var(--pl-ink);
+}
+
+.pl-sub {
+	max-width: 52ch;
+	color: var(--pl-pencil);
+}
+
+/* ---------- Opening: the plant on the city plan ---------- */
+.pl-hero {
+	padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.pl-hero__stage {
+	position: relative;
+	display: grid;
+	gap: clamp(2rem, 4vw, 3rem);
+}
+
+.pl-hero__stage > * {
+	margin: 0 !important;
+}
+
+/* The drawing sheet: a thin outer line and a heavier inner border, as on a printed plan. */
+.pl-sheet {
+	position: relative;
+	grid-area: 1 / 1;
+	min-height: min(calc(100svh - var(--pl-header-h) - 4rem), 860px);
+	overflow: hidden;
+	background: var(--pl-sheet);
+	border: 2px solid var(--pl-blue);
+	outline: 1px solid var(--pl-blue);
+	outline-offset: 5px;
+}
+
+.pl-sheet__plan,
+.pl-plan {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.pl-plan {
+	display: block;
+}
+
+.pl-plan :is(.pl-sector, .pl-street, .pl-roof, .pl-link, .pl-bus, .pl-avenue, .pl-stream, .pl-capitol, .pl-water, .pl-green, .pl-dim, .pl-wire, .pl-panel rect, .pl-panel path, .pl-plant) {
+	vector-effect: non-scaling-stroke;
+}
+
+.pl-sector {
+	fill: none;
+	stroke: var(--pl-blue);
+	stroke-width: 1;
+}
+
+.pl-street {
+	fill: none;
+	stroke: rgba(29, 58, 138, 0.2);
+	stroke-width: 0.7;
+}
+
+.pl-roof {
+	fill: var(--pl-sheet);
+	stroke: rgba(29, 58, 138, 0.6);
+	stroke-width: 0.7;
+	transition: fill 0.5s ease, stroke 0.5s ease;
+}
+
+.pl-roof.is-plant {
+	fill: var(--pl-amber);
+	stroke: var(--pl-amber-deep);
+}
+
+html.mp-js[data-motion="on"] .pl-roof.is-plant:not(.is-lit) {
+	fill: var(--pl-sheet);
+	stroke: rgba(29, 58, 138, 0.6);
+}
+
+.pl-link {
+	fill: none;
+	stroke: var(--pl-amber-deep);
+	stroke-width: 0.9;
+	stroke-dasharray: 3 2;
+}
+
+html.mp-js[data-motion="on"] .pl-link:not(.is-lit) {
+	opacity: 0;
+}
+
+.pl-bus {
+	fill: none;
+	stroke: var(--pl-amber);
+	stroke-width: 2.4;
+	stroke-linecap: square;
+}
+
+.pl-avenue {
+	fill: none;
+	stroke: var(--pl-blue);
+	stroke-width: 2.6;
+}
+
+.pl-green {
+	fill: rgba(46, 143, 168, 0.1);
+	stroke: var(--pl-water);
+	stroke-width: 1;
+	stroke-dasharray: 2 3;
+}
+
+.pl-water {
+	fill: #D3E9F0;
+	stroke: var(--pl-water);
+	stroke-width: 1.2;
+}
+
+.pl-stream {
+	fill: none;
+	stroke: var(--pl-water);
+	stroke-width: 1.2;
+	stroke-dasharray: 6 4;
+}
+
+.pl-capitol {
+	fill: none;
+	stroke: var(--pl-blue);
+	stroke-width: 1.4;
+	stroke-dasharray: 5 3;
+}
+
+.pl-label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	fill: var(--pl-blue);
+}
+
+.pl-label--town {
+	font-size: 15px;
+	fill: var(--pl-pencil);
+	letter-spacing: 0.3em;
+}
+
+.pl-label--water {
+	fill: #1F6F86;
+}
+
+.pl-label--plant {
+	font-size: 12px;
+	fill: var(--pl-ink);
+}
+
+.pl-plant {
+	fill: var(--pl-amber);
+	stroke: var(--pl-ink);
+	stroke-width: 1.5;
+}
+
+.pl-plant-core {
+	fill: var(--pl-ink);
+}
+
+/* The detail on the 700 sq ft roof. */
+.pl-focus {
+	fill: var(--pl-amber-pale);
+	stroke: var(--pl-ink);
+	stroke-width: 1.4;
+}
+
+.pl-dim {
+	fill: none;
+	stroke: var(--pl-ink);
+	stroke-width: 1;
+}
+
+.pl-dimtext {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 1.7px;
+	font-weight: 600;
+	fill: var(--pl-ink);
+}
+
+.pl-areatext {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 1.35px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	fill: var(--pl-blue);
+}
+
+.pl-panel rect {
+	fill: var(--pl-blue);
+	stroke: var(--pl-ink);
+	stroke-width: 1;
+}
+
+.pl-panel path {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.55);
+	stroke-width: 0.8;
+}
+
+.pl-wire {
+	fill: none;
+	stroke: var(--pl-amber-deep);
+	stroke-width: 4;
+	stroke-dasharray: 5 3;
+}
+
+/* Sheet furniture: north arrow, legend and step count stay put while the plan moves. */
+.pl-north {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	width: 28px;
+}
+
+.pl-north svg {
+	display: block;
+	width: 100%;
+	fill: var(--pl-ink);
+}
+
+.pl-north text {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.pl-legend {
+	position: absolute;
+	right: 1rem;
+	bottom: 1rem;
+	display: grid;
+	gap: 0.3rem;
+	padding: 0.7rem 0.85rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	color: var(--pl-ink);
+	background: var(--pl-sheet);
+	border: 1.5px solid var(--pl-blue);
+}
+
+.pl-legend > span {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.pl-legend__note {
+	max-width: 26ch;
+	color: var(--pl-pencil);
+}
+
+.pl-key {
+	display: inline-block;
+	width: 14px;
+	height: 10px;
+	background: var(--pl-sheet);
+	border: 1px solid var(--pl-blue);
+}
+
+.pl-key--plant {
+	background: var(--pl-amber);
+	border-color: var(--pl-amber-deep);
+}
+
+.pl-step-count {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	display: none;
+	padding: 0.25rem 0.55rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.8125rem;
+	color: var(--pl-pencil);
+	background: var(--pl-sheet);
+	border: 1.5px solid var(--pl-blue);
+}
+
+.pl-step-count b {
+	color: var(--pl-ink);
+}
+
+/* The title block, set into the sheet's corner like the one on every drawing. */
+.pl-title {
+	position: relative;
+	z-index: 2;
+	grid-area: 1 / 1;
+	align-self: start;
+	justify-self: start;
+	display: grid;
+	gap: 1.25rem;
+	width: min(100% - 2rem, 560px);
+	margin: clamp(1rem, 3vw, 2.25rem) !important;
+	padding: clamp(1.25rem, 2.6vw, 2rem);
+	background: var(--pl-sheet);
+	border: 2px solid var(--pl-ink);
+}
+
+.pl-title > * {
+	margin: 0 !important;
+}
+
+.pl-title__h {
+	font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+	line-height: 0.9;
+	letter-spacing: 0.005em;
+}
+
+.pl-title__lead {
+	max-width: 46ch;
+	font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+	color: var(--pl-ink);
+}
+
+.pl-title__actions {
+	gap: 0.9rem 1.5rem;
+}
+
+/* The title block's info strip: ruled cells under the actions. */
+.pl-title__strip {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 0.25rem calc(-1 * clamp(1.25rem, 2.6vw, 2rem)) calc(-1 * clamp(1.25rem, 2.6vw, 2rem)) !important;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	color: var(--pl-pencil);
+	border-top: 2px solid var(--pl-ink);
+}
+
+.pl-title__strip span {
+	padding: 0.55rem 0.9rem;
+	border-right: 1px solid var(--pl-rule);
+	border-bottom: 1px solid var(--pl-rule);
+}
+
+.pl-title__strip span:nth-child(2n) {
+	border-right: 0;
+}
+
+.pl-title__strip span:nth-last-child(-n + 2) {
+	border-bottom: 0;
+}
+
+.pl-title__strip a {
+	color: var(--pl-blue);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 0.9375rem;
+}
+
+/* The notes: a numbered list under the sheet; while pinned, one note at a time. */
+.pl-notes-wrap {
+	width: 100%;
+	max-width: 1200px;
+	margin-inline: auto !important;
+	padding-inline: clamp(0.25rem, 2vw, 1.75rem);
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.pl-notes-wrap > * {
+	margin: 0 !important;
+}
+
+.pl-notes-wrap__h {
+	grid-column: 1 / -1;
+	font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+.pl-notes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: pl-note;
+	border-top: 2px solid var(--pl-ink);
+}
+
+.pl-notes li {
+	position: relative;
+	padding: 1rem 0 1rem 3rem;
+	color: var(--pl-pencil);
+	border-bottom: 1px solid var(--pl-rule);
+	counter-increment: pl-note;
+}
+
+.pl-notes li::before {
+	content: counter(pl-note, decimal-leading-zero);
+	position: absolute;
+	left: 0;
+	top: 1.05rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--pl-blue);
+}
+
+.pl-notes strong {
+	display: block;
+	margin-bottom: 0.15rem;
+	font-size: 1.0625rem;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--pl-ink);
+}
+
+.pl-inset {
+	margin: 0;
+	background: var(--pl-sheet);
+	border: 2px solid var(--pl-blue);
+}
+
+.pl-inset svg {
+	display: block;
+	width: 100%;
+	aspect-ratio: 75 / 50;
+}
+
+.pl-inset figcaption {
+	padding: 0.7rem 0.9rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.8125rem;
+	color: var(--pl-ink);
+	border-top: 1.5px solid var(--pl-blue);
+}
+
+/* ---------- Pinned: the opening becomes the zoom from city to roof ---------- */
+html[data-motion="on"] .bj-scene.is-pinned {
+	height: calc(var(--scene-len, 5) * 100svh);
+	padding: 0 !important;
+}
+
+html[data-motion="on"] .bj-scene.is-pinned .bj-scene__stage {
+	position: sticky;
+	top: var(--pl-header-h);
+	height: calc(100svh - var(--pl-header-h));
+	padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 1.5rem);
+	box-sizing: border-box;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+}
+
+.pl-hero.is-pinned .pl-sheet {
+	min-height: 0;
+	height: 100%;
+}
+
+.pl-hero.is-pinned.is-zoomed .pl-step-count {
+	display: block;
+}
+
+.pl-hero.is-pinned .pl-title {
+	transition: opacity 0.4s ease, transform 0.5s var(--pl-ease), visibility 0s linear 0.4s;
+}
+
+.pl-hero.is-pinned.is-zoomed .pl-title {
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-12px);
+}
+
+.pl-hero.is-pinned .pl-notes-wrap {
+	grid-area: 1 / 1;
+	z-index: 2;
+	align-self: end;
+	justify-self: end;
+	display: block;
+	width: min(100% - 2rem, 420px);
+	margin: 1rem !important;
+	padding: 1.25rem 1.4rem;
+	background: var(--pl-sheet);
+	border: 2px solid var(--pl-ink);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.pl-hero.is-pinned.is-zoomed .pl-notes-wrap {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.4s ease 0.1s, visibility 0s;
+}
+
+.pl-hero.is-pinned :is(.pl-notes-wrap__h, .pl-inset) {
+	display: none;
+}
+
+.pl-hero.is-pinned .pl-notes {
+	border-top: 0;
+}
+
+.pl-hero.is-pinned .pl-notes li:not(.is-current) {
+	display: none;
+}
+
+.pl-hero.is-pinned .pl-notes li {
+	padding: 0 0 0 3rem;
+	border: 0;
+}
+
+.pl-hero.is-pinned .pl-notes li::before {
+	content: attr(data-n);
+	top: 0.1rem;
+}
+
+.pl-hero.is-pinned .pl-notes strong {
+	margin-bottom: 0.45rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.9rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0;
+}
+
+.pl-hero.is-pinned .pl-legend {
+	transition: opacity 0.3s ease;
+}
+
+.pl-hero.is-pinned.is-zoomed .pl-legend {
+	opacity: 0;
+}
+
+html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-panel.is-off,
+html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
+	opacity: 0;
+}
+
+.pl-panel,
+.pl-wire {
+	transition: opacity 0.35s ease;
+}
+
+@media (max-width: 781px) {
+	.pl-title {
+		align-self: end;
+		width: auto;
+		margin: 0.75rem !important;
+	}
+	.pl-sheet {
+		min-height: 88svh;
+	}
+	.pl-legend {
+		top: 0.75rem;
+		right: auto;
+		left: 0.75rem;
+		bottom: auto;
+		font-size: 0.6875rem;
+	}
+	.pl-legend__note {
+		display: none;
+	}
+	.pl-north {
+		top: 0.75rem;
+		right: 0.75rem;
+		width: 22px;
+	}
+	.pl-notes-wrap {
+		grid-template-columns: 1fr;
+	}
+	.pl-hero.is-pinned .pl-notes-wrap {
+		justify-self: stretch;
+		width: auto;
+		margin: 0.75rem !important;
+	}
+	.pl-hero.is-pinned .pl-notes strong {
+		font-size: 1.6rem;
+	}
+	.pl-step-count {
+		top: auto;
+		bottom: 0.75rem;
+	}
+	.pl-hero.is-pinned.is-zoomed .pl-step-count {
+		top: 0.75rem;
+		bottom: auto;
+	}
+}
+
+/* ---------- Three ways onto the plan: the legend ---------- */
+.pl-legend-sec {
+	padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.pl-routes {
+	border-top: 2px solid var(--pl-ink);
+	border-bottom: 2px solid var(--pl-ink);
+	background: var(--pl-sheet);
+}
+
+/* A ruled legend schedule: key, route, who it is for, what Blue Jhasha does, link. */
+.pl-route {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.8fr) minmax(0, 0.9fr);
+	align-items: start;
+	gap: 1.25rem;
+	padding: 1.4rem 1.25rem;
+	border-top: 1px solid var(--pl-rule);
+}
+
+.pl-route:first-child {
+	border-top: 0;
+}
+
+.pl-route > * {
+	margin: 0 !important;
+}
+
+/* The legend key for each route, drawn the way the plan draws it. */
+.pl-route::before {
+	content: "";
+	width: 56px;
+	height: 36px;
+	border: 1.5px solid var(--pl-amber-deep);
+}
+
+.pl-route--plant::before {
+	background: var(--pl-amber);
+}
+
+.pl-route--school::before {
+	background: var(--pl-hatch), var(--pl-sheet);
+}
+
+.pl-route--own::before {
+	background: radial-gradient(circle, var(--pl-amber) 0 5px, transparent 5.5px), var(--pl-sheet);
+}
+
+.pl-route__title {
+	font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+	line-height: 0.95;
+}
+
+.pl-route__title a {
+	color: var(--pl-ink);
+	text-decoration: none;
+}
+
+.pl-route__title a:hover {
+	color: var(--pl-blue);
+}
+
+.pl-route__who {
+	padding-top: 0.2rem;
+}
+
+.pl-route__text {
+	color: var(--pl-ink);
+}
+
+.pl-route .pl-textlink {
+	justify-self: end;
+	padding-top: 0.2rem;
+}
+
+@media (max-width: 1000px) {
+	.pl-route {
+		grid-template-columns: 64px minmax(0, 1fr);
+		gap: 0.6rem 1rem;
+	}
+	.pl-route::before {
+		grid-row: span 4;
+	}
+	.pl-route .pl-textlink {
+		justify-self: start;
+	}
+}
+
+/* ---------- To work it and guard it ---------- */
+.pl-guard {
+	padding-block: clamp(4rem, 9vw, 7rem);
+	border-top: 2px solid var(--pl-blue);
+	border-bottom: 2px solid var(--pl-blue);
+}
+
+.pl-guard__cols {
+	gap: clamp(2rem, 5vw, 4.5rem) !important;
+}
+
+.pl-guard__copy > * + * {
+	margin-top: 1.25rem;
+}
+
+.pl-guard__copy p {
+	max-width: 52ch;
+	font-size: 1.125rem;
+}
+
+.pl-mission {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.6rem, 2.4vw, 2.1rem) !important;
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+	color: var(--pl-blue);
+}
+
+.pl-revs {
+	margin: 0;
+}
+
+.pl-revs table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 2px solid var(--pl-ink);
+}
+
+.pl-revs th {
+	padding: 0.7rem 0.9rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-align: left;
+	text-transform: uppercase;
+	color: var(--pl-ink);
+	background: var(--pl-sheet);
+	border: 0;
+	border-bottom: 2px solid var(--pl-ink);
+}
+
+.pl-revs td {
+	padding: 0.9rem;
+	vertical-align: top;
+	background: var(--pl-sheet);
+	border: 1px solid var(--pl-rule);
+}
+
+.pl-revs td:first-child {
+	width: 3.5rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-weight: 600;
+	color: var(--pl-blue);
+}
+
+.pl-revs td:nth-child(2) {
+	width: 7rem;
+	font-weight: 700;
+}
+
+.pl-revs figcaption {
+	margin-top: 0.75rem;
+	font-size: 0.9375rem;
+	color: var(--pl-pencil);
+}
+
+@media (max-width: 600px) {
+	.pl-revs thead {
+		display: none;
+	}
+	.pl-revs tr {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		border-bottom: 1px solid var(--pl-rule);
+	}
+	.pl-revs td {
+		border: 0;
+		width: auto !important;
+	}
+	.pl-revs td:first-child {
+		grid-row: span 2;
+	}
+	.pl-revs td:nth-child(2) {
+		padding-bottom: 0;
+	}
+	.pl-revs td:nth-child(3) {
+		grid-column: 2;
+		padding-top: 0.3rem;
+		color: var(--pl-pencil);
+	}
+}
+
+/* ---------- Credit plan: general notes ---------- */
+.pl-steps {
+	padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.pl-gnotes {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-auto-flow: column;
+	grid-template-rows: repeat(4, auto);
+	column-gap: clamp(2rem, 5vw, 4rem);
+	margin: 0 auto 2rem !important;
+	padding: 0;
+	list-style: none;
+	counter-reset: pl-gnote;
+	border-top: 2px solid var(--pl-ink);
+}
+
+.pl-gnotes li {
+	position: relative;
+	padding: 1rem 0 1rem 2.75rem;
+	color: var(--pl-pencil);
+	border-bottom: 1px solid var(--pl-rule);
+	counter-increment: pl-gnote;
+}
+
+.pl-gnotes li::before {
+	content: counter(pl-gnote) ".";
+	position: absolute;
+	left: 0;
+	top: 1rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-weight: 600;
+	color: var(--pl-blue);
+}
+
+.pl-gnotes strong {
+	display: block;
+	margin-bottom: 0.15rem;
+	font-size: 1.0625rem;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--pl-ink);
+}
+
+@media (max-width: 781px) {
+	.pl-gnotes {
+		grid-template-columns: 1fr;
+		grid-auto-flow: row;
+		grid-template-rows: none;
+	}
+}
+
+/* ---------- News ---------- */
+.pl-news {
+	padding-block: 0 clamp(4rem, 8vw, 6rem);
+}
+
+/* Only the row gap: core's grid maths uses the column gap to decide how many columns fit. */
+.pl-news__list {
+	row-gap: 1.75rem !important;
+}
+
+.pl-news__item {
+	height: 100%;
+	background: var(--pl-sheet);
+	border: 1.5px solid var(--pl-blue);
+}
+
+.pl-news__item > * {
+	margin-block: 0;
+}
+
+.pl-news__img {
+	border-bottom: 1.5px solid var(--pl-blue);
+}
+
+.pl-news__img img {
+	border-radius: 0;
+}
+
+.pl-news__date {
+	margin-top: 1rem !important;
+	padding-inline: 1rem;
+}
+
+.pl-news__title {
+	margin: 0.35rem 0 1.25rem !important;
+	padding-inline: 1rem;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 1.1875rem;
+	font-weight: 700;
+	line-height: 1.25;
+	text-transform: none;
+}
+
+.pl-news__title a:hover {
+	color: var(--pl-blue);
+	text-decoration: underline;
+}
+
+/* ---------- Idea note ---------- */
+.pl-idea {
+	padding-block: 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.pl-idea__box {
+	gap: 1rem 2rem;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	background: var(--pl-sheet);
+	border: 1.5px dashed var(--pl-blue);
+}
+
+.pl-idea__text {
+	max-width: 36ch;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* ---------- Closing title block ---------- */
+.pl-final {
+	padding-block: 0 clamp(4rem, 9vw, 7rem);
+}
+
+.pl-final__block {
+	display: grid;
+	gap: 1.25rem;
+	padding: clamp(1.75rem, 5vw, 4rem);
+	background: var(--pl-sheet);
+	border: 2px solid var(--pl-ink);
+	outline: 1px solid var(--pl-ink);
+	outline-offset: 5px;
+}
+
+.pl-final__block > * {
+	margin: 0 !important;
+}
+
+.pl-final__h {
+	font-size: clamp(3rem, 8vw, 6rem);
+	line-height: 0.88;
+}
+
+.pl-final__text {
+	max-width: 46ch;
+	font-size: 1.1875rem;
+}
+
+.pl-final__actions {
+	gap: 1rem 1.75rem;
+}
+
+.pl-final__alt {
+	margin: 0;
+}
+
+/* ---------- Footer: the ink band ---------- */
+.bj-site-footer {
+	color: var(--pl-paper);
+	background: var(--pl-ink);
+}
+
+.bj-footer {
+	padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+}
+
+.bj-site-footer a {
+	color: var(--pl-paper);
+	text-decoration: none;
+}
+
+.bj-site-footer a:hover {
+	color: var(--pl-amber);
+}
+
+.bj-footer__cols {
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.bj-footer .bj-brand__logo img {
+	background: var(--pl-sheet);
+	border-radius: 50%;
+	padding: 3px;
+}
+
+.bj-footer__about {
+	max-width: 36ch;
+	margin-top: 1rem;
+	color: #C8D2E6;
+}
+
+.bj-footer__heading {
+	margin-bottom: 1rem;
+	font-size: 1rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #C8D2E6;
+}
+
+.bj-footer__links {
+	display: grid;
+	gap: 0.6rem;
+	padding: 0;
+	list-style: none;
+}
+
+.bj-social {
+	margin-top: 1.25rem;
+	gap: 0.5rem;
+}
+
+.bj-social .wp-social-link {
+	color: var(--pl-paper) !important;
+	background: transparent !important;
+	border: 1px solid rgba(238, 242, 244, 0.5);
+}
+
+.bj-footer__bottom {
+	margin-top: clamp(2.5rem, 6vw, 4rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(238, 242, 244, 0.25);
+	font-size: 0.875rem;
+	color: #C8D2E6;
+}
+
+/* ---------- Inner pages ---------- */
+.bj-page-head {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
+}
+
+.bj-page-title {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 360;
+	line-height: 1;
+	max-width: 20ch;
+}
+
+/* Long client pages read on a white sheet inside the plan paper. */
+.bj-content {
+	--wp--preset--color--background: #FFFFFF;
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--70);
+	color: var(--pl-ink);
+	background: var(--pl-sheet);
+	border-top: 2px solid var(--pl-blue);
+}
+
+.bj-content :where(h1, h2, h3, h4, h5, h6) {
+	color: var(--pl-ink);
+}
+
+.bj-content a:where(:not(.wp-element-button)) {
+	color: var(--pl-blue);
+}
+
+.bj-content a:where(:not(.wp-element-button)):hover {
+	color: var(--pl-ink);
+}
+
+.bj-content .wp-block-button__link {
+	color: var(--pl-sheet);
+	background: var(--pl-blue);
+}
+
+.bj-content img {
+	border-radius: 16px;
+}
+
+.bj-content .has-background {
+	border-radius: 18px;
+}
+
+.bj-content .wp-block-columns.has-background,
+.bj-content .wp-block-group.has-background {
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Existing pages put dark backgrounds on boxes without picking a text colour,
+   because the previous theme switched the text to white automatically. */
+.bj-main :where(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-background-background-color):not(.has-text-color) {
+	color: var(--pl-paper);
+}
+
+.bj-content .has-background-background-color:not(.has-text-color) {
+	color: var(--pl-ink);
+}
+
+.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}
+
+.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) a:where(:not(.wp-element-button)) {
+	color: var(--pl-amber-pale);
+}
+
+.bj-content table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.bj-content th,
+.bj-content td {
+	border: 1px solid rgba(12, 21, 48, 0.2);
+	padding: 0.6rem 0.8rem;
+	text-align: left;
+}
+
+.bj-content :where(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="search"], select, textarea) {
+	width: 100%;
+	max-width: 100%;
+	font: inherit;
+	color: var(--pl-ink);
+	background: #F6F7FB;
+	border: 1px solid rgba(12, 21, 48, 0.25);
+	border-radius: 12px;
+	padding: 0.8rem 1rem;
+}
+
+.bj-search .wp-block-search__input {
+	font: inherit;
+	color: var(--pl-paper);
+	background: rgba(11, 36, 99, 0.6);
+	border: 1px solid var(--pl-rule);
+	border-radius: 999px;
+	padding: 0.8rem 1.2rem;
+}
+
+.bj-content :where(input, select, textarea):focus,
+.bj-search .wp-block-search__input:focus {
+	outline: 2px solid var(--pl-amber);
+	outline-offset: 2px;
+}
+
+.bj-content :where(input, textarea)::placeholder {
+	color: #636D88;
+}
+
+.bj-content label {
+	font-weight: 600;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]) {
+	font: inherit;
+	font-weight: 600;
+	color: var(--pl-sheet);
+	background: var(--pl-blue);
+	border: 0;
+	border-radius: 999px;
+	padding: 0.9rem 1.5rem;
+	cursor: pointer;
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]):hover {
+	background: var(--pl-ink);
+}
+
+.bj-content :where(button[type="submit"], input[type="submit"]):disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.bj-search {
+	max-width: 32rem;
+}
+
+.bj-search .wp-block-search__inside-wrapper {
+	gap: 0.75rem;
+}
+
+.bj-search .wp-block-search__button {
+	margin-left: 0;
+}
+
+/* ---------- News pages ---------- */
+.bj-article__head {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+}
+
+.bj-article__head > * + * {
+	margin-block-start: 1rem;
+}
+
+.bj-arrow-link a {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bj-article__title {
+	font-size: var(--wp--preset--font-size--larger);
+	font-weight: 380;
+	line-height: 1.02;
+}
+
+.bj-article__img {
+	margin-block: var(--wp--preset--spacing--40) 0 !important;
+	box-shadow: none;
+}
+
+.bj-article__nav {
+	border-top: 1px solid rgba(12, 21, 48, 0.15);
+	padding: 2rem 0 var(--wp--preset--spacing--70);
+	gap: 1rem;
+	font-weight: 600;
+}
+
+.bj-cards {
+	row-gap: 2.5rem;
+}
+
+.bj-cards > li {
+	margin: 0;
+}
+
+.bj-cards > li > * {
+	margin-block: 0;
+}
+
+.bj-card__img {
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: none;
+}
+
+.bj-card__date {
+	margin-top: 1rem !important;
+}
+
+.bj-card__title {
+	margin-top: 0.35rem !important;
+	font-size: 1.4rem;
+	font-weight: 420;
+	line-height: 1.15;
+}
+
+.bj-pagination {
+	margin-top: var(--wp--preset--spacing--60);
+	padding-bottom: var(--wp--preset--spacing--70);
+	font-weight: 600;
+}
+
+.bj-results {
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.bj-results .wp-block-post-template > li {
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--pl-rule);
+}
+
+.bj-results__title {
+	font-size: 1.5rem;
+}
+
+.bj-404 {
+	padding-block: var(--wp--preset--spacing--80);
+}
+
+.bj-404 > * + * {
+	margin-block-start: 1.25rem;
+}
+
+/* ---------- Motion primitives (shared mechanics) ---------- */
+/* Group blocks space their children; elements the scripts add sit outside that rhythm. */
+:where(.mp-spotlight__light, .mp-border-trail__mask, .ss-handle, .ss-size) {
+	margin: 0 !important;
+}
+
+html.mp-js[data-motion="on"]:not(.mp-failsafe) :is(.mp-text-effect, .mp-in-view, .mp-stagger):not(.mp-done) {
+	opacity: 0;
+}
+
+.mp-word {
+	display: inline-block;
+	white-space: pre;
+}
+
+.mp-char {
+	display: inline-block;
+}
+
+.mp-tilt {
+	will-change: transform;
+}
+
+.mp-spotlight {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.mp-spotlight__light {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	width: var(--mp-spot-size, 200px);
+	height: var(--mp-spot-size, 200px);
+	border-radius: 50%;
+	background: radial-gradient(circle at center, var(--mp-spot, rgba(255, 255, 255, 0.25)), transparent 80%);
+	filter: blur(24px);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+.mp-border-trail {
+	position: relative;
+}
+
+.mp-border-trail__mask {
+	position: absolute;
+	inset: -1px;
+	border: 1px solid transparent;
+	border-radius: inherit;
+	pointer-events: none;
+	-webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+	mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+	-webkit-mask-clip: padding-box, border-box;
+	mask-clip: padding-box, border-box;
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+}
+
+.mp-border-trail__trail {
+	position: absolute;
+	width: 60px;
+	aspect-ratio: 1;
+	offset-path: rect(0 auto auto 0 round 60px);
+	background: var(--mp-trail, #FFFFFF);
+}
+
+/* The slider's copies only exist for the loop; with motion off the list shows once. */
+html[data-motion="off"] .mp-slider [aria-hidden="true"] {
+	display: none;
+}
+
+.mp-text-loop--ready {
+	display: inline-grid;
+}
+
+.mp-text-loop--ready > * {
+	grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
+
+.pl-focus.is-on {
+	fill: var(--pl-amber);
+	stroke: var(--pl-amber-deep);
+	stroke-width: 3;
+}
+
+/* Grid references along the sheet border, as on a printed drawing. */
+.pl-refs {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	justify-content: space-around;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	color: var(--pl-blue);
+	pointer-events: none;
+}
+
+.pl-refs i {
+	font-style: normal;
+}
+
+.pl-refs--x {
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 16px;
+	align-items: center;
+	background: var(--pl-sheet);
+	border-bottom: 1px solid var(--pl-rule);
+}
+
+.pl-refs--y {
+	top: 16px;
+	bottom: 0;
+	left: 0;
+	width: 16px;
+	flex-direction: column;
+	align-items: center;
+	background: var(--pl-sheet);
+	border-right: 1px solid var(--pl-rule);
+}
+
+.pl-north,
+.pl-step-count {
+	margin-top: 12px;
+}
+
+.pl-step-count {
+	margin-left: 12px;
+}
+
+@media (max-width: 781px) {
+	/* Phones keep the plan clear: the legend leaves the plan, the honesty note sits in the title block. */
+	.pl-legend {
+		display: none;
+	}
+	.pl-title__h {
+		font-size: clamp(2.3rem, 10vw, 3rem);
+	}
+	.pl-title__lead {
+		font-size: 1rem;
+	}
+	.pl-title {
+		gap: 0.9rem;
+		padding: 1.1rem;
+	}
+	.pl-title__strip {
+		margin: 0 -1.1rem -1.1rem !important;
+	}
+}
+
+@media (max-width: 781px) {
+	/* Phones: the plan sits above the title block, so the plant line shows in the opening. */
+	.pl-sheet {
+		min-height: 46svh;
+	}
+	.pl-hero:not(.is-pinned) .pl-title {
+		grid-area: 2 / 1;
+		align-self: start;
+		width: auto;
+		margin: 0 !important;
+	}
+	.pl-hero:not(.is-pinned) .pl-notes-wrap {
+		grid-area: 3 / 1;
+	}
+	.pl-hero.is-pinned .pl-sheet {
+		align-self: start;
+		min-height: 0;
+		height: 40%;
+		transition: height 0.5s var(--pl-ease);
+	}
+	.pl-hero.is-pinned.is-zoomed .pl-sheet {
+		height: 100%;
+	}
+	.pl-hero.is-pinned .pl-title {
+		align-self: end;
+		width: auto;
+		margin: 0 !important;
+	}
+}
+
+@media (max-width: 781px) {
+	/* On phones the step counter sits beside the north arrow, clear of the Capitol label. */
+	.pl-step-count {
+		top: 0.75rem;
+		bottom: auto;
+		left: auto;
+		right: 3.25rem;
+		margin: 12px 0 0;
+	}
+	.pl-hero.is-pinned.is-zoomed .pl-step-count {
+		top: 0.75rem;
+	}
+}

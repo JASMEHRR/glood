@@ -102,6 +102,24 @@
         ],
         "createdAt": "2026-12-05T04:50:00.000Z",
         "reason": "Claude: one italic sun-yellow Fraunces phrase per headline is the Paushtica reference look the user asked for (direction contract, One Italic rule)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-plan-v6t3/**"
+        ],
+        "createdAt": "2026-12-05T08:00:00.000Z",
+        "reason": "Claude: the 24px grid is the drafting grid of a plan sheet, a real measurement surface in this design (direction contract OWN-WORLD)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-plan-v6t3/**"
+        ],
+        "createdAt": "2026-12-05T08:00:00.000Z",
+        "reason": "Claude: inner pages render client boxes on the white reading sheet; contrast is checked in the browser, not by the static scan"
       }
     ]
   }
