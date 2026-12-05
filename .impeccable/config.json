@@ -120,6 +120,15 @@
         ],
         "createdAt": "2026-12-05T08:00:00.000Z",
         "reason": "Claude: inner pages render client boxes on the white reading sheet; contrast is checked in the browser, not by the static scan"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-plan-v6t3/**"
+        ],
+        "createdAt": "2026-12-05T09:30:00.000Z",
+        "reason": "Claude, measured live in headless Chrome: the flagged client boxes in news posts render with 40px padding on every side"
       }
     ]
   }
