@@ -1342,7 +1342,7 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 
 .bj-page-title {
 	font-size: var(--wp--preset--font-size--x-large);
-	font-weight: 360;
+	font-weight: 700;
 	line-height: 1;
 	max-width: 20ch;
 }
@@ -1374,11 +1374,11 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 }
 
 .bj-content img {
-	border-radius: 16px;
+	border-radius: 2px;
 }
 
 .bj-content .has-background {
-	border-radius: 18px;
+	border-radius: 2px;
 }
 
 .bj-content .wp-block-columns.has-background,
@@ -1387,20 +1387,17 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 }
 
 /* Existing pages put dark backgrounds on boxes without picking a text colour,
-   because the previous theme switched the text to white automatically. */
-.bj-main :where(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-background-background-color):not(.has-text-color) {
+   because the previous theme switched the text to white automatically. Only the
+   dark slugs here: ink, ink blue and black. */
+.bj-main :where(.has-foreground-background-color, .has-primary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-line-background-color):not(.has-text-color) {
 	color: var(--pl-paper);
 }
 
-.bj-content .has-background-background-color:not(.has-text-color) {
-	color: var(--pl-ink);
-}
-
-.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+.bj-main :is(.has-foreground-background-color, .has-primary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-line-background-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
 	color: inherit;
 }
 
-.bj-main :is(.has-foreground-background-color, .has-surface-background-color, .has-tertiary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color) a:where(:not(.wp-element-button)) {
+.bj-main :is(.has-foreground-background-color, .has-primary-background-color, .has-very-dark-gray-background-color, .has-black-background-color, .has-ink-background-color, .has-line-background-color) a:where(:not(.wp-element-button)) {
 	color: var(--pl-amber-pale);
 }
 
@@ -1423,16 +1420,16 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 	color: var(--pl-ink);
 	background: #F6F7FB;
 	border: 1px solid rgba(12, 21, 48, 0.25);
-	border-radius: 12px;
+	border-radius: 2px;
 	padding: 0.8rem 1rem;
 }
 
 .bj-search .wp-block-search__input {
 	font: inherit;
-	color: var(--pl-paper);
-	background: rgba(11, 36, 99, 0.6);
+	color: var(--pl-ink);
+	background: var(--pl-sheet);
 	border: 1px solid var(--pl-rule);
-	border-radius: 999px;
+	border-radius: 2px;
 	padding: 0.8rem 1.2rem;
 }
 
@@ -1457,7 +1454,7 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 	color: var(--pl-sheet);
 	background: var(--pl-blue);
 	border: 0;
-	border-radius: 999px;
+	border-radius: 2px;
 	padding: 0.9rem 1.5rem;
 	cursor: pointer;
 }
@@ -1500,7 +1497,7 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 
 .bj-article__title {
 	font-size: var(--wp--preset--font-size--larger);
-	font-weight: 380;
+	font-weight: 700;
 	line-height: 1.02;
 }
 
@@ -1529,7 +1526,7 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 }
 
 .bj-card__img {
-	border-radius: 18px;
+	border-radius: 2px;
 	overflow: hidden;
 	box-shadow: none;
 }
@@ -1541,7 +1538,7 @@ html.mp-js[data-motion="on"] .pl-hero.is-pinned .pl-wire.is-off {
 .bj-card__title {
 	margin-top: 0.35rem !important;
 	font-size: 1.4rem;
-	font-weight: 420;
+	font-weight: 700;
 	line-height: 1.15;
 }
 

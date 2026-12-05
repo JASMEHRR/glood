@@ -136,8 +136,8 @@
 			return b;
 		}
 		var ar = r.height / r.width;
-		var w = ar > 1 ? b[2] * 0.68 : b[2];
-		var h = ar > 1 ? b[3] * 0.68 : b[3];
+		var w = ar > 1 ? b[2] * 0.82 : b[2];
+		var h = ar > 1 ? b[3] * 0.82 : b[3];
 		var cx = b[0] + w / 2;
 		var cy = b[1] + h / 2;
 		if (h / w < ar) {
