@@ -129,6 +129,15 @@
         ],
         "createdAt": "2026-12-05T09:30:00.000Z",
         "reason": "Claude, measured live in headless Chrome: the flagged client boxes in news posts render with 40px padding on every side"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "public/bluejhasha-studio-k4r7/index.html"
+        ],
+        "createdAt": "2026-12-08T13:47:45.093Z",
+        "reason": "Claude: only match is .ss-idea__text, a 21-28px bold display line in the gold incubator band styled as a heading; 1.2 is heading leading, the theme's body text uses 1.5-1.6"
       }
     ]
   }
