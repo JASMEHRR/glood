@@ -374,34 +374,4 @@
 		}
 	}
 
-	/* ---------- Offer filter ---------- */
-	var board = document.querySelector('.ss-board');
-	if (board) {
-		var table = board.querySelector('table');
-		var chips = Array.prototype.slice.call(board.querySelectorAll('.ss-chip'));
-		if (table) {
-			var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
-				return th.textContent.trim();
-			});
-			var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
-			rows.forEach(function (tr) {
-				Array.prototype.forEach.call(tr.children, function (td, i) {
-					if (i > 0 && heads[i]) {
-						td.setAttribute('data-label', heads[i]);
-					}
-				});
-			});
-			chips.forEach(function (chip) {
-				chip.addEventListener('click', function () {
-					var which = chip.getAttribute('data-row');
-					chips.forEach(function (c) {
-						c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-					});
-					rows.forEach(function (tr, i) {
-						tr.classList.toggle('is-dim', which !== 'all' && String(i + 1) !== which);
-					});
-				});
-			});
-		}
-	}
 })();

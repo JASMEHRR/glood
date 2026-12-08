@@ -2,7 +2,7 @@
 Theme Name: Blue Jhasha Studio
 Theme URI: https://bluejhasha.com
 Author: JasMehr
-Description: Blue Jhasha as a site-survey sheet in a design studio: warm studio black, cream and gold slabs, rulers on the edges, the promise held in a measured selection frame, and a gold sun rising over the rooftops. Archivo wide and JetBrains Mono. Fully editable in the WordPress Site Editor.
+Description: Blue Jhasha as a site-survey sheet in a design studio: deep Blue Jhasha blue, cream and gold slabs, rulers on the edges, the promise held in a measured selection frame, and a gold sun rising over the rooftops. Archivo wide and JetBrains Mono. Fully editable in the WordPress Site Editor.
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -13,19 +13,19 @@ Text Domain: bluejhasha
 */
 
 :root {
-	--ss-black: #1C1B19;
-	--ss-panel: #23221F;
-	--ss-raised: #2A2824;
-	--ss-line: #3A362F;
-	--ss-line-strong: #4D483F;
+	--ss-black: #0F2E57;
+	--ss-panel: #143766;
+	--ss-raised: #1A4074;
+	--ss-line: #2B5288;
+	--ss-line-strong: #3D649B;
 	--ss-cream: #EDE8DD;
-	--ss-cream-dim: #C9C2B4;
-	--ss-stone: #A8A194;
+	--ss-cream-dim: #CCD8EA;
+	--ss-stone: #A9BCD8;
 	--ss-slab: #F2EFE8;
 	--ss-gold: #D7A64F;
 	--ss-gold-pale: #EAD3A2;
 	--ss-gold-deep: #8C5A17;
-	--ss-ink: #1C1B19;
+	--ss-ink: #102544;
 	--ss-ink-soft: #5E584D;
 	--ss-ruler: 20px;
 	--ss-header-h: 72px;
@@ -297,7 +297,7 @@ html.ss-has-rulers body {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(28, 27, 25, 0.86);
+	background: rgba(15, 46, 87, 0.88);
 	-webkit-backdrop-filter: blur(14px) saturate(1.2);
 	backdrop-filter: blur(14px) saturate(1.2);
 	border-bottom: 1px solid var(--ss-line);
