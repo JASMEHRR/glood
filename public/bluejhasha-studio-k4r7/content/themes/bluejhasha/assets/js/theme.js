@@ -151,28 +151,11 @@
 	var mark = document.querySelector('.ss-mark');
 	var headerLogo = document.querySelector('.bj-site-header .bj-brand__logo img');
 	if (mark) {
-		var markStack = mark.querySelector('.ss-mark__stack');
-		extrude(markStack, markStack.querySelector('.ss-mark__face'), 'ss-mark__layer', 12, 1.6);
-		if (M) {
-			var sway = M.animate(markStack, { rotateY: [-22, -8, -22], rotateX: [6, 4, 6] }, { duration: 9, ease: 'easeInOut', repeat: Infinity });
-			if (!motionOn()) {
-				sway.pause();
-			}
-			if (BJ) {
-				BJ.addLoop(sway);
-			}
-		}
 		if (BJ && BJ.flight && headerLogo && hero) {
 			BJ.flight(mark, headerLogo, {
 				// Phones land it within the first short scroll, before the headline slides under its path.
 				distance: function () {
 					return window.innerWidth < 782 ? 170 : hero.offsetHeight * 0.6;
-				},
-				onFrame: function (e, flyer) {
-					var s = flyer.querySelector('.ss-mark__stack');
-					if (s) {
-						s.style.transform = 'rotateY(' + -22 * (1 - e) + 'deg) rotateX(' + 6 * (1 - e) + 'deg)';
-					}
 				},
 			});
 		}

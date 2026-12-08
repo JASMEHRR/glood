@@ -327,7 +327,11 @@ html.ss-has-rulers .bj-site-header {
 
 .bj-brand__logo img {
 	display: block;
+	box-sizing: border-box;
 	width: 40px !important;
+	height: 40px;
+	padding: 4px;
+	object-fit: contain;
 	border-radius: 50%;
 	background: #FFFFFF;
 }
@@ -646,31 +650,27 @@ html.ss-has-rulers .bj-site-header {
 }
 
 .ss-mark {
-	width: min(400px, 100%);
-	aspect-ratio: 480 / 453;
+	width: min(360px, 100%);
+	aspect-ratio: 1;
 	margin: 0 auto 6%;
-	perspective: 1100px;
 }
 
+/* The mark sits flat on a white disc, as it is printed, so its blue ring reads on the blue page. */
 .ss-mark__stack {
 	position: relative;
 	width: 100%;
 	height: 100%;
-	transform-style: preserve-3d;
-	transform: rotateY(-22deg) rotateX(6deg);
+	background: #FFFFFF;
+	border-radius: 50%;
+	box-shadow: 0 24px 60px -24px rgba(4, 14, 30, 0.55);
 }
 
 .ss-mark__stack img {
 	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	backface-visibility: visible;
-}
-
-/* Copies of the mark stacked behind it give it depth, like a cast badge. */
-.ss-mark__layer {
-	filter: brightness(0.38) saturate(0.7);
+	inset: 10%;
+	width: 80%;
+	height: 80%;
+	object-fit: contain;
 }
 
 /* While the mark is away, its place in the header holds a faint copy. */
@@ -2051,5 +2051,311 @@ html[data-motion="off"] .mp-slider [aria-hidden="true"] {
 	*::before,
 	*::after {
 		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ---------- Solar savings calculator ---------- */
+
+.ss-calc {
+	padding-block: clamp(5rem, 10vw, 8rem);
+	border-top: 1px solid var(--ss-line);
+	scroll-margin-top: var(--ss-header-h);
+}
+
+.ss-calc__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(2rem, 5vw, 4.5rem);
+	align-items: start;
+}
+
+.ss-calc__grid > *,
+.ss-calc__form > *,
+.ss-calc__result > * {
+	margin-block: 0;
+}
+
+.ss-calc__title {
+	max-width: 14ch;
+	font-size: clamp(2.4rem, 5.6vw, 4.75rem);
+	line-height: 0.98;
+	letter-spacing: -0.03em;
+}
+
+.ss-calc__lead {
+	max-width: 46ch;
+	margin-top: 1.5rem !important;
+	font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+	color: var(--ss-cream-dim);
+}
+
+.ss-calc__form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem 1.25rem;
+	margin-top: clamp(2rem, 4vw, 3rem) !important;
+}
+
+.ss-field {
+	display: grid;
+	gap: 0.5rem;
+	align-content: start;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ss-field > label,
+.ss-field > legend {
+	padding: 0;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--ss-cream);
+}
+
+.ss-field__optional {
+	font-weight: 400;
+	color: var(--ss-stone);
+}
+
+.ss-field__box {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0 1rem;
+	background: var(--ss-panel);
+	border: 1px solid var(--ss-line-strong);
+	border-radius: 12px;
+	transition: border-color 0.2s ease;
+}
+
+.ss-field__box:focus-within {
+	border-color: var(--ss-gold);
+	outline: 2px solid var(--ss-gold);
+	outline-offset: 2px;
+}
+
+.ss-field__box input {
+	flex: 1;
+	min-width: 0;
+	padding: 0.85rem 0;
+	font: inherit;
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: var(--ss-cream);
+	background: transparent;
+	border: 0;
+	outline: 0;
+	-moz-appearance: textfield;
+}
+
+.ss-field__box input::-webkit-outer-spin-button,
+.ss-field__box input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.ss-field__box input::placeholder {
+	font-weight: 400;
+	color: var(--ss-stone);
+	opacity: 1;
+}
+
+.ss-field__unit {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.875rem;
+	color: var(--ss-gold);
+}
+
+.ss-field__help {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--ss-stone);
+}
+
+.ss-field--choice {
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+}
+
+.ss-field--choice > legend {
+	margin-bottom: 0.5rem;
+}
+
+.ss-field--choice label {
+	position: relative;
+	cursor: pointer;
+}
+
+.ss-field--choice input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	cursor: pointer;
+}
+
+.ss-field--choice span {
+	display: block;
+	padding: 0.85rem 0.5rem;
+	font-weight: 700;
+	text-align: center;
+	color: var(--ss-cream-dim);
+	background: var(--ss-panel);
+	border: 1px solid var(--ss-line-strong);
+	border-radius: 12px;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ss-field--choice input:checked + span {
+	color: var(--ss-ink);
+	background: var(--ss-gold);
+	border-color: var(--ss-gold);
+}
+
+.ss-field--choice input:focus-visible + span {
+	outline: 2px solid var(--ss-gold);
+	outline-offset: 2px;
+}
+
+.ss-calc__result {
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	background: var(--ss-panel);
+	border: 1px solid var(--ss-line);
+	border-radius: 20px;
+}
+
+.ss-calc__eyebrow {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.875rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ss-gold);
+}
+
+.ss-calc__size {
+	margin-top: 0.5rem !important;
+	font-size: clamp(3.5rem, 7vw, 5.5rem);
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--ss-cream);
+}
+
+.ss-calc__size small {
+	font-size: 1.125rem;
+	font-weight: 700;
+	font-stretch: 100%;
+	letter-spacing: 0;
+	color: var(--ss-cream-dim);
+}
+
+.ss-calc__note {
+	margin-top: 1rem !important;
+	padding: 0.75rem 1rem;
+	font-size: 0.9375rem;
+	color: var(--ss-gold-pale);
+	background: rgba(215, 166, 79, 0.1);
+	border-left: 2px solid var(--ss-gold);
+	border-radius: 0 8px 8px 0;
+}
+
+.ss-calc__rows {
+	margin-top: 1.5rem !important;
+	padding: 0;
+}
+
+.ss-calc__rows > div {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	padding: 0.8rem 0;
+	border-top: 1px solid var(--ss-line);
+}
+
+.ss-calc__rows dt {
+	font-size: 0.9375rem;
+	color: var(--ss-cream-dim);
+}
+
+.ss-calc__rows dd {
+	margin: 0;
+	font-weight: 700;
+	text-align: right;
+	color: var(--ss-cream);
+	font-variant-numeric: tabular-nums;
+}
+
+.ss-calc__rows .ss-calc__row--key dt,
+.ss-calc__rows .ss-calc__row--key dd {
+	font-size: 1.125rem;
+	font-weight: 800;
+	color: var(--ss-gold);
+}
+
+.ss-calc__rows .is-muted dd {
+	font-weight: 400;
+	color: var(--ss-stone);
+}
+
+.ss-calc__result.is-empty .ss-calc__size,
+.ss-calc__result.is-empty .ss-calc__rows {
+	opacity: 0.35;
+}
+
+.ss-calc__credit {
+	margin-top: 1.25rem !important;
+	font-size: 0.9375rem;
+	color: var(--ss-cream-dim);
+}
+
+.ss-calc__result .wp-block-buttons {
+	margin-top: 1.25rem !important;
+}
+
+.ss-calc__how {
+	margin-top: 1.5rem !important;
+	padding-top: 1rem;
+	border-top: 1px solid var(--ss-line);
+}
+
+.ss-calc__how summary {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--ss-gold);
+	cursor: pointer;
+}
+
+.ss-calc__how ul {
+	display: grid;
+	gap: 0.5rem;
+	margin: 1rem 0 0;
+	padding-left: 1.1rem;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--ss-cream-dim);
+}
+
+@media (max-width: 900px) {
+	.ss-calc__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 480px) {
+	.ss-calc__form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ss-calc__rows > div {
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.ss-calc__rows dd {
+		text-align: left;
 	}
 }

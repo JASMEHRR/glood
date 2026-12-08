@@ -170,7 +170,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 							<div class="wp-block-navigation__responsive-container-content" 
 				data-wp-watch="callbacks.focusFirstElement"
 			 id="modal-1-content">
-								<ul class="wp-block-navigation__container is-responsive items-justified-right no-wrap bj-nav wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/projects/blue-jhasha-credit-program/"><span class="wp-block-navigation-item__label">Credit plans</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/news/"><span class="wp-block-navigation-item__label">News</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/about/"><span class="wp-block-navigation-item__label">About us</span></a></li><li class="wp-block-navigation-item bj-nav__contact wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/contact/"><span class="wp-block-navigation-item__label">Contact</span></a></li></ul>
+								<ul class="wp-block-navigation__container is-responsive items-justified-right no-wrap bj-nav wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/projects/blue-jhasha-credit-program/"><span class="wp-block-navigation-item__label">Credit plans</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/#calculator"><span class="wp-block-navigation-item__label">Savings</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/news/"><span class="wp-block-navigation-item__label">News</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/about/"><span class="wp-block-navigation-item__label">About us</span></a></li><li class="wp-block-navigation-item bj-nav__contact wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/bluejhasha-studio-k4r7/contact/"><span class="wp-block-navigation-item__label">Contact</span></a></li></ul>
 								
 							</div>
 						</div>
@@ -323,6 +323,74 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 
 
 <div class="ss-sky" aria-hidden="true"><span class="ss-sky__count"><b>03</b>/03</span><div class="ss-sun"><div class="ss-sun__stack"><img class="ss-sun__face" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/svg/sun-gold.svg" alt="" width="400" height="400"></div></div><img class="ss-sky__city" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/svg/skyline.svg" alt="" width="1600" height="230"></div>
+</div>
+</section>
+
+
+
+
+<section id="calculator" class="wp-block-group alignfull ss-calc has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="ss-calc__grid alignwide">
+<div class="ss-calc__intro">
+<h2 class="ss-calc__title mp-in-view">What would solar save you?</h2>
+<p class="ss-calc__lead">Type in your monthly electricity bill. You get a rough system size, its cost after the government subsidy, and how fast it pays for itself.</p>
+<form class="ss-calc__form" novalidate
+	data-units-per-kw-day="4"
+	data-cost-per-kw-low="50000"
+	data-cost-per-kw-high="70000"
+	data-sqft-per-kw="100"
+	data-co2-kg-per-unit="0.727"
+	data-home-max-kw="10"
+	data-business-max-kw="100">
+<div class="ss-field">
+<label for="ss-calc-bill">Monthly electricity bill</label>
+<div class="ss-field__box"><span class="ss-field__unit" aria-hidden="true">₹</span><input id="ss-calc-bill" name="bill" type="number" inputmode="numeric" min="300" max="500000" step="100" value="2000" required></div>
+</div>
+<div class="ss-field">
+<label for="ss-calc-rate">Price you pay per unit</label>
+<div class="ss-field__box"><span class="ss-field__unit" aria-hidden="true">₹</span><input id="ss-calc-rate" name="rate" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="5" required aria-describedby="ss-calc-rate-help"></div>
+<p class="ss-field__help" id="ss-calc-rate-help">Printed on your bill. Chandigarh homes pay ₹2.80 to ₹5.40 a unit, more as use goes up.</p>
+</div>
+<fieldset class="ss-field ss-field--choice">
+<legend>Property</legend>
+<label><input type="radio" name="type" value="home" checked> <span>Home</span></label>
+<label><input type="radio" name="type" value="business"> <span>Business</span></label>
+</fieldset>
+<div class="ss-field">
+<label for="ss-calc-roof">Free roof area <span class="ss-field__optional">(optional)</span></label>
+<div class="ss-field__box"><input id="ss-calc-roof" name="roof" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="e.g. 400" aria-describedby="ss-calc-roof-help"><span class="ss-field__unit ss-field__unit--end" aria-hidden="true">sq ft</span></div>
+<p class="ss-field__help" id="ss-calc-roof-help">Shade-free space. Each kW of panels needs about 100 sq ft.</p>
+</div>
+</form>
+</div>
+<div class="ss-calc__result" aria-live="polite">
+<p class="ss-calc__eyebrow">Your estimate</p>
+<p class="ss-calc__size"><span data-out="size">3.5</span><small> kW system</small></p>
+<p class="ss-calc__note" data-out="note" hidden></p>
+<dl class="ss-calc__rows">
+<div><dt>Cost before subsidy</dt><dd data-out="cost">₹1,75,000 to ₹2,45,000</dd></div>
+<div><dt>PM Surya Ghar subsidy</dt><dd data-out="subsidy">₹78,000</dd></div>
+<div class="ss-calc__row--key"><dt>Your cost</dt><dd data-out="net">₹97,000 to ₹1,67,000</dd></div>
+<div><dt>Saving per year</dt><dd data-out="saving">₹24,000</dd></div>
+<div><dt>Pays for itself in</dt><dd data-out="payback">4 to 7 years</dd></div>
+<div><dt>CO₂ avoided per year</dt><dd data-out="co2">3.7 tonnes</dd></div>
+</dl>
+<p class="ss-calc__credit">With Blue Jhasha credit you pay your cost over time instead of all at once.</p>
+<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/bluejhasha-studio-k4r7/contact/">Book a free roof visit</a></div></div>
+<details class="ss-calc__how">
+<summary>How this is worked out</summary>
+<ul>
+<li>Units you use: your bill divided by the price per unit. Fixed charges on the bill are ignored.</li>
+<li>Each kW of panels makes about 4 units a day, a cautious figure for the Chandigarh area.</li>
+<li>Size is rounded to the nearest half kW, and capped by your roof area if you give it.</li>
+<li>Cost: ₹50,000 to ₹70,000 per kW installed, from 2025 price guides for on-grid home systems.</li>
+<li>Subsidy (homes only): ₹30,000 per kW for the first 2 kW, ₹18,000 for the third, ₹78,000 at most, under PM Surya Ghar: Muft Bijli Yojana.</li>
+<li>Saving counts only the units you would use yourself, at your price per unit. Extra units sent to the grid are not counted.</li>
+<li>CO₂: 0.727 kg per unit of grid power, from the Central Electricity Authority&#8217;s CO₂ baseline database.</li>
+<li>This is an estimate. The exact size and price come from the free roof visit.</li>
+</ul>
+</details>
+</div>
 </div>
 </section>
 
@@ -541,6 +609,10 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 
 
 
+<li><a href="/bluejhasha-studio-k4r7/#calculator">Solar savings calculator</a></li>
+
+
+
 <li><a href="/bluejhasha-studio-k4r7/projects/blue-jhasha-credit-program-hi/" lang="hi">क्रेडिट प्रोग्राम (हिंदी)</a></li>
 </ul>
 </div>
@@ -616,6 +688,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <script data-wp-strategy="defer" defer id="bluejhasha-motion-js" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/js/motion.min.js?ver=1.0.0"></script>
 <script data-wp-strategy="defer" defer id="bluejhasha-primitives-js" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/js/primitives.js?ver=1.0.0"></script>
 <script data-wp-strategy="defer" defer id="bluejhasha-theme-js" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/js/theme.js?ver=1.0.0"></script>
+<script data-wp-strategy="defer" defer id="bluejhasha-calculator-js" src="/bluejhasha-studio-k4r7/content/themes/bluejhasha/assets/js/calculator.js?ver=1.0.0"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"/bluejhasha-studio-k4r7/core/js/wp-emoji-release.min.js?ver=7.1.5"}}
 </script>
