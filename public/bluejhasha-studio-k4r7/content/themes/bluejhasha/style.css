@@ -2257,9 +2257,9 @@ html[data-motion="off"] .mp-slider [aria-hidden="true"] {
 	padding: 0.75rem 1rem;
 	font-size: 0.9375rem;
 	color: var(--ss-gold-pale);
-	background: rgba(215, 166, 79, 0.1);
-	border-left: 2px solid var(--ss-gold);
-	border-radius: 0 8px 8px 0;
+	background: rgba(215, 166, 79, 0.12);
+	border: 1px solid rgba(215, 166, 79, 0.35);
+	border-radius: 10px;
 }
 
 .ss-calc__rows {
