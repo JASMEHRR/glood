@@ -7,128 +7,19 @@
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "public/bluejhasha-site-q5n8/**"
-        ],
-        "createdAt": "2026-12-03T08:02:19.579Z",
-        "reason": "Claude, measured in browser: flagged boxes have 20-54px insets; the checker does not resolve WordPress spacing variables"
-      },
-      {
-        "rule": "dark-glow",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-site-q5n8/**"
-        ],
-        "createdAt": "2026-12-03T08:02:20.181Z",
-        "reason": "Claude: only match is #0f2233, a navy-tinted drop shadow (0 12px 32px -12px) on a light page; real glows removed from the theme source, which scans clean"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-minimal-w3k9/**"
-        ],
-        "createdAt": "2026-12-03T10:58:42.707Z",
-        "reason": "Claude: flagged rows and lists carry 1-1.25rem padding (al-model li, al-news__row) and the sample quote's border is reset to 0 in style.css; the checker does not resolve WordPress spacing variables or later overrides"
-      },
-      {
-        "rule": "nested-cards",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-bold-p8x4/**"
-        ],
-        "createdAt": "2026-12-03T11:10:58.899Z",
-        "reason": "Claude: flagged nesting is stickers laid on the phulkari cloth swatch and die-cut photo frames inside sticker panels, the user-pinned Glood sticker grammar, not card-in-card layout"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-bold-p8x4/**"
-        ],
-        "createdAt": "2026-12-03T11:10:59.026Z",
-        "reason": "Claude: flagged article nav has 2rem top padding under its dashed rule; the checker does not resolve WordPress spacing variables"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
           "public/bluejhasha-studio-k4r7/**"
         ],
         "createdAt": "2026-12-05T04:40:00.000Z",
         "reason": "Claude, measured in headless Chrome: the flagged boxes are the client's own dark groups in news posts and render with 40px padding on every side; the checker does not resolve the theme's .bj-content padding rule"
       },
       {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-field-m9d2/**"
-        ],
-        "createdAt": "2026-12-05T04:40:00.000Z",
-        "reason": "Claude, measured in headless Chrome: the flagged boxes are the client's own dark groups in news posts and render with 40px padding on every side; the checker does not resolve the theme's .bj-content padding rule"
-      },
-      {
-        "rule": "overused-font",
-        "value": "fraunces",
-        "files": [
-          "public/bluejhasha-field-m9d2/**"
-        ],
-        "createdAt": "2026-12-05T04:40:00.000Z",
-        "reason": "Claude: Fraunces and Instrument Sans are the type of paushtica-site.vercel.app, which the user named as the reference for this design; the brief pins them"
-      },
-      {
-        "rule": "overused-font",
-        "value": "instrument sans",
-        "files": [
-          "public/bluejhasha-field-m9d2/**"
-        ],
-        "createdAt": "2026-12-05T04:40:00.000Z",
-        "reason": "Claude: Fraunces and Instrument Sans are the type of paushtica-site.vercel.app, which the user named as the reference for this design; the brief pins them"
-      },
-      {
         "rule": "low-contrast",
         "value": "*",
         "files": [
-          "public/bluejhasha-studio-k4r7/**",
-          "public/bluejhasha-field-m9d2/**"
+          "public/bluejhasha-studio-k4r7/**"
         ],
         "createdAt": "2026-12-05T04:50:00.000Z",
         "reason": "Claude, measured in headless Chrome: 1,142 text elements on 12 pages per design, 0 below 4.5:1 (3:1 large); inside .bj-content the theme remaps the colour presets for the light reading sheet, which the static scan cannot follow"
-      },
-      {
-        "rule": "italic-serif-display",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-field-m9d2/**"
-        ],
-        "createdAt": "2026-12-05T04:50:00.000Z",
-        "reason": "Claude: one italic sun-yellow Fraunces phrase per headline is the Paushtica reference look the user asked for (direction contract, One Italic rule)"
-      },
-      {
-        "rule": "codex-grid-background",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-plan-v6t3/**"
-        ],
-        "createdAt": "2026-12-05T08:00:00.000Z",
-        "reason": "Claude: the 24px grid is the drafting grid of a plan sheet, a real measurement surface in this design (direction contract OWN-WORLD)"
-      },
-      {
-        "rule": "low-contrast",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-plan-v6t3/**"
-        ],
-        "createdAt": "2026-12-05T08:00:00.000Z",
-        "reason": "Claude: inner pages render client boxes on the white reading sheet; contrast is checked in the browser, not by the static scan"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "public/bluejhasha-plan-v6t3/**"
-        ],
-        "createdAt": "2026-12-05T09:30:00.000Z",
-        "reason": "Claude, measured live in headless Chrome: the flagged client boxes in news posts render with 40px padding on every side"
       },
       {
         "rule": "tight-leading",

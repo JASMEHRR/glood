@@ -10,14 +10,14 @@
     { "source": "/bluejhasha", "destination": "/p/bluejhasha-r8t3/", "permanent": false },
     { "source": "/lightwake", "destination": "/games/lightwake-y6r6/", "permanent": false },
     { "source": "/world", "destination": "/world-j4s7/", "permanent": false },
-    { "source": "/bluejhasha-site", "destination": "/bluejhasha-site-q5n8/", "permanent": false },
-    { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-minimal-w3k9/", "permanent": false },
-    { "source": "/bluejhasha-pro", "destination": "/bluejhasha-pro-h6t2/", "permanent": false },
-    { "source": "/bluejhasha-bold", "destination": "/bluejhasha-bold-p8x4/", "permanent": false },
-    { "source": "/bluejhasha-designs", "destination": "/bluejhasha-designs-c2m7/", "permanent": false },
+    { "source": "/bluejhasha-site", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
+    { "source": "/bluejhasha-minimal", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
+    { "source": "/bluejhasha-pro", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
+    { "source": "/bluejhasha-bold", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
+    { "source": "/bluejhasha-designs", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
     { "source": "/bluejhasha-studio", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
-    { "source": "/bluejhasha-field", "destination": "/bluejhasha-field-m9d2/", "permanent": false },
-    { "source": "/bluejhasha-plan", "destination": "/bluejhasha-plan-v6t3/", "permanent": false }
+    { "source": "/bluejhasha-field", "destination": "/bluejhasha-studio-k4r7/", "permanent": false },
+    { "source": "/bluejhasha-plan", "destination": "/bluejhasha-studio-k4r7/", "permanent": false }
   ],
   "headers": [
     {
@@ -25,7 +25,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(bluejhasha-site-q5n8|bluejhasha-minimal-w3k9|bluejhasha-pro-h6t2|bluejhasha-bold-p8x4|bluejhasha-designs-c2m7|bluejhasha-studio-k4r7|bluejhasha-field-m9d2|bluejhasha-plan-v6t3)/(.*)",
+      "source": "/bluejhasha-studio-k4r7/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
